@@ -115,6 +115,40 @@ export const CH4_RULES = {
   strikeTime: 1.15,
 };
 
+/**
+ * Chapters Five and Six push the tune a little further again: the helm is
+ * worth less, the guard is a touch tighter and the clocks are shorter. The
+ * Final Joust is the hardest tilt in the game. Everything stays in data so
+ * the earlier chapters keep the balance they shipped with.
+ */
+export const CH5_RULES = {
+  id: 'ch5',
+  goodBand: 0.155,
+  perfectScale: 0.8,
+  perfectAim: 1.08,
+  zoneMult: { helm: 1.27, chest: 0.98, shield: 0.9 },
+  learn: 1,
+  guardAbsorb: 0.86,
+  guardCut: 0.84,
+  guardDeflect: 0.105,
+  aimTime: 1.6,
+  strikeTime: 1.15,
+};
+
+export const CH6_RULES = {
+  id: 'ch6',
+  goodBand: 0.15,
+  perfectScale: 0.8,
+  perfectAim: 1.08,
+  zoneMult: { helm: 1.25, chest: 0.98, shield: 0.9 },
+  learn: 1,
+  guardAbsorb: 0.86,
+  guardCut: 0.83,
+  guardDeflect: 0.11,
+  aimTime: 1.58,
+  strikeTime: 1.12,
+};
+
 /** How each rival actually rides. Weights are for the three plates. */
 const RIVAL_STYLES = {
   classic: { helm: 0.2, shield: 0.34, speed: 0.42, gain: 0.55, accuracy: 0.03, jitter: 0.14 },
@@ -681,7 +715,148 @@ export const CH4_RIVALS = [
   },
 ];
 
-/** The four chapters, in order. Each one is its own lists, rivals and tune. */
+/*
+ * Chapter Five: Fontainebleau, the 1530s. Canon (docs/PLOT.md, docs/CHARACTERS.md,
+ * docs/CH2_PARIS.md): the court and its factions, Catherine de' Medici's patient
+ * favour, and the pursuit to Château de Sampsonne, where Bart has become King
+ * because he was "just there". The king's son Henri is the last rider: in canon
+ * he is first a rival, later a friend.
+ */
+export const CH5_RIVALS = [
+  {
+    id: 'pouffe',
+    name: 'Baron Pouffe',
+    house: 'A faction with a very good tailor',
+    hp: 212,
+    lance: 32,
+    skill: 0.6,
+    reward: 900,
+    style: 'classic',
+    tell: 'Straight down the middle and quick about it. A steady lance answers him.',
+    taunt: 'The king is dining at Fontainebleau this week. Try not to embarrass his table.',
+    pal: { horse: '#4a3f38', horseDark: '#2b241f', cloth: '#7a4a8c', cloth2: '#f0d9a0', plate: '#d6d3c8', plateDark: '#807b6f', plume: '#f0d9a0' },
+  },
+  {
+    id: 'marot',
+    name: 'Cl\u00e9ment Marot',
+    house: 'The king\u2019s poet, with a quick and careless lance',
+    hp: 218,
+    lance: 33,
+    skill: 0.65,
+    reward: 1000,
+    style: 'fencer',
+    tell: 'Fast and straight, and he never aims where he looked.',
+    taunt: 'I wrote a ballad about your last tilt. It is mostly about the sand.',
+    pal: { horse: '#3b3530', horseDark: '#211d19', cloth: '#2f6f8f', cloth2: '#f2e2b0', plate: '#d9dde2', plateDark: '#828892', plume: '#f2e2b0' },
+  },
+  {
+    id: 'chataigneraie',
+    name: 'La Ch\u00e2taigneraie',
+    house: 'The king\u2019s best lance, and he knows it',
+    hp: 242,
+    lance: 35,
+    skill: 0.72,
+    reward: 1100,
+    style: 'guard',
+    tell: 'Shield up, lance low. Break the guard or wear out your arm.',
+    taunt: 'They say you are the quiet one. The sand will be loud enough for both of us.',
+    pal: { horse: '#3c2f2a', horseDark: '#221a16', cloth: '#1f3f75', cloth2: '#e8c96a', plate: '#cdd5e0', plateDark: '#768091', plume: '#e8c96a' },
+  },
+  {
+    id: 'porcelet',
+    name: 'Duke Porcelet',
+    house: 'A great appetite for a small purse',
+    hp: 200,
+    lance: 30,
+    skill: 0.56,
+    reward: 1200,
+    style: 'brute',
+    tell: 'All weight and height. He only ever swings at the helm.',
+    taunt: 'A duke does not ride for money. A duke rides for the lunch afterwards.',
+    pal: { horse: '#4d3b2d', horseDark: '#2b2118', cloth: '#9a3f2c', cloth2: '#f2dfb0', plate: '#d8c9a8', plateDark: '#85755a', plume: '#f2dfb0' },
+  },
+  {
+    id: 'henri',
+    name: 'Henri, the King\u2019s Son',
+    house: 'First a rival; later, something better',
+    hp: 234,
+    lance: 35,
+    skill: 0.8,
+    reward: 1400,
+    style: 'reader',
+    tell: 'He reads the line you rode last pass, and rides the one that beats it.',
+    taunt: 'My father\u2019s court says you never speak. Good. I have never liked a loud opponent.',
+    learn: 1,
+    pal: { horse: '#3f3438', horseDark: '#241d20', cloth: '#2b5aa0', cloth2: '#f0d27a', plate: '#e0e4ea', plateDark: '#858c98', plume: '#f0d27a' },
+  },
+];
+
+/*
+ * Chapter Six: 1559, Paris and Château de Sampsonne. Canon (docs/PLOT.md,
+ * docs/FINAL_JOUST.md): saving Henri II, Leonardo's helm and Catherine's favour
+ * feed into the battle; the Baron gathers champions and pushes his weak claim;
+ * the last champion is Lord Bart Sheen, healed and sober, still believing his
+ * debt is owed. Win, lose or yield — every path puts knight and squire back
+ * in the same room. The final rival is marked by the chapter's own `final` flag.
+ */
+export const CH6_RIVALS = [
+  {
+    id: 'montgomery',
+    name: 'Gabriel de Montgomery',
+    house: 'Captain of the Scots Guard',
+    hp: 224,
+    lance: 33,
+    skill: 0.68,
+    reward: 1300,
+    style: 'fencer',
+    tell: 'Fast and straight, and he never aims where he looked.',
+    taunt: 'Stand aside, and let the year run.',
+    pal: { horse: '#35373e', horseDark: '#1d1e22', cloth: '#2f4f8f', cloth2: '#d9c27a', plate: '#cfd4dc', plateDark: '#777d88', plume: '#d9c27a' },
+  },
+  {
+    id: 'jarnac',
+    name: 'Jarnac',
+    house: 'Famous for one low, clever stroke',
+    hp: 234,
+    lance: 35,
+    skill: 0.76,
+    reward: 1400,
+    style: 'reader',
+    tell: 'He learns the plate you favour and guards it. Keep changing your line.',
+    taunt: 'They will tell you it is not fair. It is not. It is only the same stroke every time.',
+    learn: 2,
+    pal: { horse: '#3d3630', horseDark: '#221d19', cloth: '#1f5a48', cloth2: '#e6d6a0', plate: '#d2d8d2', plateDark: '#7c837d', plume: '#e6d6a0' },
+  },
+  {
+    id: 'porcelet',
+    name: 'Duke Porcelet',
+    house: 'The Baron\u2019s best-paid friend',
+    hp: 194,
+    lance: 29,
+    skill: 0.52,
+    reward: 1500,
+    style: 'brute',
+    tell: 'All weight and height. He only ever swings at the helm.',
+    taunt: 'Still riding for the lunch. This castle does an excellent goose.',
+    pal: { horse: '#4d3b2d', horseDark: '#2b2118', cloth: '#8f3a2a', cloth2: '#f2dfb0', plate: '#d8c9a8', plateDark: '#85755a', plume: '#f2dfb0' },
+  },
+  {
+    id: 'bart',
+    name: 'Lord Bart Sheen',
+    house: 'Healed, sober, and the Baron\u2019s last champion',
+    hp: 228,
+    lance: 35,
+    skill: 0.79,
+    reward: 2200,
+    style: 'reader',
+    tell: 'He learns the plate you favour and guards it. He is the hardest tilt in the game. Keep changing your line.',
+    taunt: 'Sorry about this, my boy. The Baron says I owe him.',
+    learn: 1,
+    pal: { horse: '#3f3230', horseDark: '#241b1a', cloth: '#8f2233', cloth2: '#e8c96a', plate: '#dfe5ec', plateDark: '#8d96a3', plume: '#f2d98a' },
+  },
+];
+
+/** The six chapters, in order. Each one is its own lists, rivals and tune. */
 export const CHAPTERS = [
   {
     n: 1,
@@ -731,6 +906,31 @@ export const CHAPTERS = [
     rivals: CH4_RIVALS,
     rules: CH4_RULES,
   },
+  {
+    n: 5,
+    name: 'Chapter Five',
+    title: 'Fontainebleau',
+    lists: 'The Lists at Fontainebleau',
+    head: 'Fontainebleau',
+    when: 'Fontainebleau, the 1530s',
+    blurb: 'Court factions, a crooked buckle, and a chase that ends at a crown.',
+    lede: 'The court of Fontainebleau watches everything: the king\u2019s favourites, the king\u2019s poet, and the king\u2019s son. Every rival here guards the plate you keep hitting \u2014 change your line, and the road runs on to Ch\u00e2teau de Sampsonne.',
+    rivals: CH5_RIVALS,
+    rules: CH5_RULES,
+  },
+  {
+    n: 6,
+    name: 'Chapter Six',
+    title: 'The Final Joust',
+    lists: 'The Lists at Sampsonne',
+    head: 'Sampsonne',
+    when: 'Paris and Sampsonne, 1559',
+    blurb: 'A king saved, a crown claimed, and the last rider on the lists is Bart.',
+    lede: 'The year is 1559. Saving Henri II, Leonardo\u2019s helm and Catherine\u2019s favour feed into this battle. The Baron has gathered champions and a weak claim, and the last rider on the lists is Lord Bart Sheen. Win, lose or yield \u2014 this is the hardest tilt in the game.',
+    rivals: CH6_RIVALS,
+    rules: CH6_RULES,
+    final: true,
+  },
 ];
 
 /** Clamp a save's chapter to the chapters the game actually has. */
@@ -756,8 +956,8 @@ export function beatenIn(save) {
 /** Has every rival of chapter n been unhorsed? */
 export function chapterComplete(save, n) {
   if (!save || n < 1 || n > CHAPTERS.length) return false;
-  const probe = { chapter: n, beaten: save.beaten, beaten2: save.beaten2, beaten3: save.beaten3, beaten4: save.beaten4 };
-  return beatenIn(probe).length >= CHAPTERS[n - 1].rivals.length;
+  const key = n === 1 ? 'beaten' : 'beaten' + n;
+  return Array.isArray(save[key]) && save[key].length >= CHAPTERS[n - 1].rivals.length;
 }
 
 /** A chapter opens once the one before it is won, or once you have reached it. */
@@ -799,9 +999,14 @@ export function emptySave() {
     beaten2: [],
     beaten3: [],
     beaten4: [],
+    beaten5: [],
+    beaten6: [],
     ch2Seen: {},
     ch3Seen: {},
     ch4Seen: {},
+    ch5Seen: {},
+    ch6Seen: {},
+    finalPath: '',
     up: { lance: 0, armor: 0, horse: 0 },
     beaten: [],
     runs: 0,
@@ -835,9 +1040,14 @@ export function loadSave() {
       beaten2: Array.isArray(parsed.beaten2) ? parsed.beaten2 : [],
       beaten3: Array.isArray(parsed.beaten3) ? parsed.beaten3 : [],
       beaten4: Array.isArray(parsed.beaten4) ? parsed.beaten4 : [],
+      beaten5: Array.isArray(parsed.beaten5) ? parsed.beaten5 : [],
+      beaten6: Array.isArray(parsed.beaten6) ? parsed.beaten6 : [],
       ch2Seen: parsed.ch2Seen && typeof parsed.ch2Seen === 'object' ? parsed.ch2Seen : {},
       ch3Seen: parsed.ch3Seen && typeof parsed.ch3Seen === 'object' ? parsed.ch3Seen : {},
       ch4Seen: parsed.ch4Seen && typeof parsed.ch4Seen === 'object' ? parsed.ch4Seen : {},
+      ch5Seen: parsed.ch5Seen && typeof parsed.ch5Seen === 'object' ? parsed.ch5Seen : {},
+      ch6Seen: parsed.ch6Seen && typeof parsed.ch6Seen === 'object' ? parsed.ch6Seen : {},
+      finalPath: ['win', 'lose', 'yield'].includes(parsed.finalPath) ? parsed.finalPath : '',
       story: parsed.story && typeof parsed.story === 'object' ? parsed.story : {},
     };
   } catch {

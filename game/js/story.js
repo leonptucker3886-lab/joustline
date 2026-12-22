@@ -339,6 +339,7 @@ export const CH2_FINALE = {
     'A season of borrowed armour, half a wage, and four hired lances in the sand. Bart is on the road with a mule and a story about his leg; the Baron is at his ledger; and a sword that is not yours is back in its sheath.',
   nextTitle: 'Chapter Three \u2014 The Cloth of Gold',
   nextText: 'Silk pavilions, an English duke, and the road to Bart. Summer, 1520.',
+  nextLabel: 'To the Cloth of Gold',
 };
 
 // Chapter Three: the Field of the Cloth of Gold, near Calais, 1520. Canon
@@ -528,6 +529,7 @@ export const CH3_FINALE = {
     'The silk is coming down and the English duke is in the sand. Bayard rides south with the king, and Jack rides south with Bayard. Somewhere beyond the Alps a war is waiting to make a knight of him.',
   nextTitle: 'Chapter Four \u2014 The Fake Death',
   nextText: 'The mentor falls, the king is taken, and a paid knight brings news that stops the world. Italy, 1524.',
+  nextLabel: 'To Pavia',
 };
 
 /** The end of Chapter Four, shown on the chapter end card. */
@@ -537,12 +539,235 @@ export const CH4_FINALE = {
   text:
     'The sword goes back in its sheath. The truth was spilled by the one man nobody listens to, and Bart is alive at Ch\u00e2teau de Sampsonne. The candle is still burning as the door closes.',
   nextTitle: 'Chapter Five \u2014 Fontainebleau',
-  nextText: 'Pursuit to Sampsonne. The 1530s.',
+  nextText: 'Court factions, a crooked buckle, and a king who was just there. The 1530s.',
+  nextLabel: 'To Fontainebleau',
 };
+
+// Chapter Five: Fontainebleau, the 1530s. Canon (docs/PLOT.md,
+// docs/CHARACTERS.md, docs/SQUIRE_STYLE.md, docs/CH2_PARIS.md): a court of
+// factions, Catherine de' Medici's patient favour, the Historian who begs you
+// not to change 1559, and the road to Chateau de Sampsonne, where Bart is King
+// because he was "just there" and keeps offering the crown to a cousin who
+// never hears. The squire still speaks only to Bart.
+export const STORY5 = {
+  pouffe: {
+    intro: [
+      {
+        kicker: 'Fontainebleau',
+        title: 'A court of factions',
+        text:
+          'Fontainebleau, the 1530s. The king has built a palace with a forest on one side and a court on the other, and the court has factions the way the forest has wolves. The lists are full of men riding for a favourite, or against one.',
+      },
+      {
+        kicker: 'Fontainebleau',
+        title: 'Baron Pouffe',
+        text:
+          '\u201cThe king is dining at Fontainebleau this week,\u201d says Baron Pouffe, adjusting a very good sleeve. \u201cTry not to embarrass his table.\u201d',
+      },
+    ],
+    win: 'Baron Pouffe goes over the barrier with a silk sleeve torn at the seam. He sits in the sand looking at the rent as though it were a wound, and his tailor reaches him before his squire does.',
+    loss: 'He puts you in the sand and rides back to his faction\u2019s stand at a walk, waving as though the whole thing had been arranged. Somewhere in the gallery, money changes hands.',
+  },
+
+  marot: {
+    intro: [
+      {
+        kicker: 'Fontainebleau',
+        title: 'The king\u2019s poet',
+        text:
+          'Cl\u00e9ment Marot has written verses for the king, verses for the queen, and at least one verse about another poet\u2019s dinner. He also has, to everyone\u2019s surprise, a very quick lance.',
+      },
+      {
+        kicker: 'Fontainebleau',
+        title: 'A ballad for the sand',
+        text: '\u201cI wrote a ballad about your last tilt,\u201d he says. \u201cIt is mostly about the sand.\u201d',
+      },
+    ],
+    win: 'Marot goes down and sits up grinning. \u201cI will need a new ending,\u201d he says. \u201cDo not help.\u201d By evening the new ballad is going round the gallery, and the ending is very kind to you.',
+    loss: 'His lance slips past yours and he is already declaiming the verse before you hit the ground. It has a rhyme for \u201csquire\u201d. It is not a good rhyme, and it is not a kind one.',
+  },
+
+  chataigneraie: {
+    intro: [
+      {
+        kicker: 'Fontainebleau',
+        title: 'The king\u2019s favourite lance',
+        text:
+          'La Ch\u00e2taigneraie has been the king\u2019s best lance for years, and he has never once let anyone forget it. He waits by the barrier with his shield high and his lance low, like a door that is closed.',
+      },
+      {
+        kicker: 'Fontainebleau',
+        title: 'The quiet one',
+        text: '\u201cThey say you are the quiet one,\u201d he says. \u201cThe sand will be loud enough for both of us.\u201d',
+      },
+    ],
+    win: 'The king\u2019s favourite lance goes into the sand, and the barrier is suddenly very quiet. He gets up slowly, finds his feet, and salutes you properly \u2014 the first salute he has given anyone at this court.',
+    loss: 'He takes you at the shield, then at the shield again, and rides you out of the tilt. \u201cQuiet is not the same as good,\u201d he says, not unkindly, on the way back.',
+  },
+
+  porcelet: {
+    intro: [
+      {
+        kicker: 'Fontainebleau',
+        title: 'A duke of great appetite',
+        text:
+          'The Duke Porcelet eats first at every feast, and rides like it. He is shaped like a barrel, hits like one, and always swings at the helm.',
+      },
+      {
+        kicker: 'Fontainebleau',
+        title: 'For the lunch',
+        text: '\u201cA duke does not ride for money,\u201d he says. \u201cA duke rides for the lunch afterwards.\u201d',
+      },
+    ],
+    win: 'Duke Porcelet comes down like a wardrobe falling down the stairs. He sits in the sand, laughs, and calls for lunch to be brought to him right there.',
+    loss: 'He catches you at the helm and you go down into the sand. He waits until you are up, then nods toward the castle kitchens. \u201cLunch,\u201d he says. \u201cYou have earned the bread, at least.\u201d',
+  },
+
+  henri: {
+    intro: [
+      {
+        kicker: 'Fontainebleau',
+        title: 'Henri, the king\u2019s son',
+        text:
+          'The king\u2019s son Henri is young, careful, and better with a lance than his father thinks. He watches from the royal stand until his turn comes, and then he watches only you.',
+      },
+      {
+        kicker: 'Fontainebleau',
+        title: 'First, a rival',
+        text: '\u201cMy father\u2019s court says you never speak,\u201d he says. \u201cGood. I have never liked a loud opponent.\u201d',
+      },
+    ],
+    win: 'Henri goes into the sand, and for a moment he simply lies there looking at the sky. Then he laughs, gets up, and walks over to your horse \u2014 the first man at this court to do it without being paid. \u201cYou ride like a man with somewhere to be,\u201d he says. \u201cWhen you get there, send for me.\u201d',
+    loss: 'Henri reads your line before you have finished riding it, and puts you in the sand with a lance that was never late. Then he leans down. \u201cNearly,\u201d he says. \u201cCome back tomorrow. I will show you what I did.\u201d',
+  },
+};
+
+// Chapter Six: 1559. Canon (docs/PLOT.md, docs/FINAL_JOUST.md,
+// docs/STORY_BIBLE.md section 8): saving Henri II, Leonardo's helm and
+// Catherine's favour feed into the battle; the Baron gathers champions and
+// pushes his weak claim; the last champion is Lord Bart Sheen, healed and
+// sober, still believing his debts are owed. Win, lose or yield: every path
+// reunites knight and squire. The squire speaks only to Bart, except once.
+export const STORY6 = {
+  montgomery: {
+    intro: [
+      {
+        kicker: '1559',
+        title: 'The Scots Guard',
+        text:
+          'Gabriel de Montgomery, captain of the Scots Guard, has ridden south with the Baron\u2019s champions. He is not a cruel man. He is only very good with a lance.',
+      },
+      {
+        kicker: '1559',
+        title: 'The year runs',
+        text: '\u201cStand aside,\u201d he says, \u201cand let the year run.\u201d',
+      },
+    ],
+    win: 'The captain goes into the sand with his Scots plaid over his face. He gets up, straightens it, and looks at the quiet knight with something like respect. \u201cThen the year is yours,\u201d he says.',
+    loss: 'Montgomery puts you down before you can get inside his lance. He rides back past the royal stand and does not look at the king. The year is still his.',
+  },
+
+  jarnac: {
+    intro: [
+      {
+        kicker: '1559',
+        title: 'The low stroke',
+        text:
+          'Jarnac is famous for one pass: the eye on the thigh, the lance low and quick, and a stroke that has carried his name ever since. The Baron has hired him to be clever at Sampsonne.',
+      },
+      {
+        kicker: '1559',
+        title: 'A clever stroke',
+        text: '\u201cThey will tell you it is not fair,\u201d says Jarnac. \u201cIt is not. It is only the same stroke every time.\u201d',
+      },
+    ],
+    win: 'Jarnac tries the low, clever stroke and finds the squire\u2019s shield already waiting for it. He sits in the sand and laughs at his own hand. \u201cSomebody has read my ballad,\u201d he says.',
+    loss: 'The low, clever stroke lands exactly as it has landed for everyone else, and the sand comes up to meet you. Jarnac rides on, looking faintly disappointed that it was that easy.',
+  },
+
+  porcelet: {
+    intro: [
+      {
+        kicker: '1559',
+        title: 'The Baron\u2019s best-paid friend',
+        text:
+          'Duke Porcelet has grown older, rounder, and no slower. He has eaten his way through every feast at Fontainebleau, and now he has followed the Baron to Sampsonne, where the food is said to be better.',
+      },
+      {
+        kicker: '1559',
+        title: 'Still for the lunch',
+        text: '\u201cStill riding for the lunch,\u201d he says cheerfully. \u201cThis castle does an excellent goose.\u201d',
+      },
+    ],
+    win: 'Duke Porcelet goes down like a feasting hall falling down the stairs. From the sand he calls for a plate \u2014 and the castle kitchens, which have watched him win before, send one out.',
+    loss: 'He takes you at the helm like a man helping himself to the last slice, and down you go. The Duke does not even look back. The goose is getting cold.',
+  },
+
+  bart: {
+    intro: [
+      {
+        kicker: '1559',
+        title: 'The Baron\u2019s last champion',
+        text:
+          'The last rider on the lists at Sampsonne wears the Baron\u2019s colours, on a horse the Baron bought, in armour the Baron paid for. He sits straight in the saddle. He is healed, and sober, and he has not had a cramp in years. He still believes the debt is owed. The herald reads the last rule of the lists: a knight may win, may lose, or may yield.',
+      },
+      {
+        kicker: '1559',
+        title: 'Lord Bart Sheen',
+        text:
+          '\u201cSorry about this, my boy,\u201d says Bart. \u201cThe Baron says I owe him.\u201d He raises his goblet to you across the lists, the way he used to. Then he hands it to his squire, and takes up his lance with both hands.',
+      },
+    ],
+    win: 'The last pass. Bart\u2019s feet leave the stirrups and he lands in the sand at Sampsonne with a sound like an old friend come home. He sits up, looks at the sky, and laughs. \u201cThe sun was in my goblet,\u201d he says. Then, quieter: \u201cI knew you would come.\u201d',
+    loss: 'The last pass comes back at you faster than any lance you have ever met. You land in the sand, and Bart rides back slowly, looking down at the boy he knocked down \u2014 and at how hard the boy fought. Then he turns his horse toward the Baron\u2019s stand.',
+  },
+};
+
+/** The end of Chapter Five, shown on the chapter end card. */
+export const CH5_FINALE = {
+  kicker: 'End of Chapter Five',
+  title: 'Fontainebleau',
+  text:
+    'The crown sits on Bart\u2019s head, and he has been trying to give it away all evening. The Baron leaves Sampsonne with a ledger and a list of champions. In Paris, a king is about to ride in the lists on the rue Saint-Antoine. The year is 1559.',
+  nextTitle: 'Chapter Six \u2014 The Final Joust',
+  nextText: 'Saving Henri II, Leonardo\u2019s helm and Catherine\u2019s favour feed into the battle. Sampsonne, 1559.',
+  nextLabel: 'To 1559',
+};
+
+/** The end of Chapter Six: one card for each way the Final Joust can end. */
+export const CH6_ENDINGS = {
+  win: {
+    kicker: 'End of Chapter Six',
+    title: 'The Final Joust',
+    text:
+      'Unhorsed, unbound. Bart is free, the claim has folded, and the knight and the squire ride out of Sampsonne together. The debt was paid years ago. It is only now that anyone has stopped paying it.',
+    nextTitle: '',
+    nextText: '',
+  },
+  lose: {
+    kicker: 'End of Chapter Six',
+    title: 'The Final Joust',
+    text:
+      'Switching sides. Bart saw how hard the boy fought, and turned his horse on the Baron. The debt is paid, and the knight and the squire ride out of Sampsonne together.',
+    nextTitle: '',
+    nextText: '',
+  },
+  yield: {
+    kicker: 'End of Chapter Six',
+    title: 'The Final Joust',
+    text:
+      'Squire: received. For the first time in his life the squire spoke to someone other than his knight, and the ledger did the rest. The Baron is exposed, the claim is in the sand, and the knight and the squire ride out of Sampsonne together.',
+    nextTitle: '',
+    nextText: '',
+  },
+};
+
+/** The plain final card, for any caller that does not know the path yet. */
+export const CH6_FINALE = CH6_ENDINGS.win;
 
 // Look up a rival's story in its own chapter only: Chapter One and Chapter Three
 // both have a Charles Brandon, and they are not the same meeting.
-const STORY_BOOKS = { 1: STORY, 2: STORY2, 3: STORY3, 4: STORY4 };
+const STORY_BOOKS = { 1: STORY, 2: STORY2, 3: STORY3, 4: STORY4, 5: STORY5, 6: STORY6 };
 
 export function storyFor(chapterN, id) {
   const book = STORY_BOOKS[chapterN] || STORY;

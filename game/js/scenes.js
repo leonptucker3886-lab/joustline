@@ -355,6 +355,211 @@ export const SCENES = {
       },
     ],
   },
+
+  // Chapter Five: Fontainebleau, the 1530s, and the crowning at Chateau de
+  // Sampsonne. Canon: docs/PLOT.md (court factions, Catherine's favour, pursuit
+  // to Sampsonne, Bart King by being "just there", the crown he keeps offering
+  // the Baron who never hears), docs/CH2_PARIS.md (the king chokes on a piece of
+  // chicken; Jack in the box; the "just there" family stills), docs/SQUIRE_STYLE.md
+  // (the Historian learns to relax), docs/CHARACTERS.md (Cellini's Montresor tilt).
+  fontaine: {
+    id: 'fontaine',
+    shots: [
+      {
+        img: 'ch5-fontaine.jpg',
+        d: 5.2,
+        sfx: 'crowdMurmur',
+        cap: 'Fontainebleau, the 1530s. The king has built a palace with a forest on one side and a court on the other, and the court has factions the way a forest has wolves.',
+      },
+      {
+        img: 'ch5-fontaine.jpg',
+        d: 5.6,
+        cap: 'The squire is a knight with a company of his own now, in Bart\u2019s old harness let out at the shoulders. He has followed every rumour of Bart from Italy to this courtyard. The lists at Fontainebleau open for the king\u2019s favourites.',
+      },
+      {
+        img: 'ch5-court.jpg',
+        d: 5.4,
+        cap: 'A woman in black watches from the gallery and misses nothing. Catherine de\u2019 Medici keeps a patient, dangerous favour for those who are worth it. Behind the stands a goldsmith is casting a plain belt buckle in gold and calling it \u201cthe Montr\u00e9sor tilt\u201d.',
+      },
+      {
+        img: 'ch5-court.jpg',
+        d: 4.8,
+        sfx: 'harpCut',
+        who: 'The Historian',
+        cap: '\u201cWhatever you do,\u201d says a man in a plain coat, waving both arms at the fence, \u201cdo NOT change 1559!\u201d Nobody at court can see him. Jack calmly keeps polishing his lance. The man lowers his arms, and takes a proper breath for the first time in years.',
+      },
+      {
+        img: 'ch5-fontaine.jpg',
+        d: 5.0,
+        who: 'Henri',
+        cap: '\u201cMy father says you never speak,\u201d says the king\u2019s son from the royal stand. \u201cI have never liked a loud opponent.\u201d',
+      },
+    ],
+  },
+
+  crown: {
+    id: 'crown',
+    shots: [
+      {
+        img: 'ch5-road.jpg',
+        d: 5.4,
+        cap: 'The road south from Fontainebleau runs through the forest and ends at the walls of Ch\u00e2teau de Sampsonne. A king is visiting the castle this week, and the gate is shut to everyone else.',
+      },
+      {
+        img: 'ch5-road.jpg',
+        d: 5.2,
+        cap: 'At dinner in the great hall the visiting king laughs at the wrong moment, and a piece of chicken does what no lance could. The castle needs a royal in the room, at once.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.4,
+        cap: 'There is a chest by the cart at the castle gate, exactly the size of a quiet knight. The lid shuts. The chest is carried inside, past two guards, and nobody looks at it twice.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        cap: 'The family is consulted. The stills come out one by one: the Old King (\u201cThe Crusades. And wine.\u201d). His son, a prince with no titles (\u201cWas in the room.\u201d). Bart\u2019s father, no rank (\u201cAlso in the room.\u201d). Lord Bart (\u201cAsleep in the room.\u201d).',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.0,
+        cap: 'The other branch is laid beside them: the Duchess, the King\u2019s Mistress, the Uncle Duke who married his niece, the Duke\u2019s son, and the Boy King, who is seven.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        sfx: 'thump',
+        cap: 'The chest pops open at the worst possible moment, in the middle of the crowning. Nobody looks at the knight in the chest. They are all looking at the crown, which has just been lowered onto the head of Lord Bart Sheen, who woke up in time to be just there.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.6,
+        cap: 'Bart tries to hand the crown to his cousin. \u201cHere. You take it.\u201d The Baron of Vaudrecourt is explaining, loudly, why the crown is rightfully his, and does not hear a word. Bart tries again. The Baron is still explaining.',
+      },
+      {
+        img: 'ch5-road.jpg',
+        d: 5.0,
+        sfx: 'harpCut',
+        who: 'Charles de Wierd',
+        cap: 'Charles de Wierd stands by the throne, ready to congratulate the new king. Nobody has ever seen him. He waits for his moment.',
+      },
+      {
+        img: 'ch5-road.jpg',
+        d: 5.6,
+        cap: 'The Baron leaves Sampsonne with his ledger under one arm and a list of champions to hire under the other. Behind him, the new king is already trying to give the crown to a passing footman.',
+      },
+    ],
+  },
+
+  // Chapter Six: 1559. Canon: docs/PLOT.md and docs/FINAL_JOUST.md (saving
+  // Henri II with Leonardo's helm and Catherine's favour feeds into the battle;
+  // the Baron gathers champions; the Final Joust against Bart and its three
+  // outcomes: win, lose, yield).
+  paris1559: {
+    id: 'paris1559',
+    shots: [
+      {
+        img: 'ch6-paris.jpg',
+        d: 5.2,
+        sfx: 'crowdMurmur',
+        cap: 'Paris, rue Saint-Antoine, June 1559. The king rides in the lists to mark a peace and a wedding. The king is Henri, who was once a rival at Fontainebleau, and who has been a friend ever since.',
+      },
+      {
+        img: 'ch6-paris.jpg',
+        d: 4.8,
+        sfx: 'harpCut',
+        who: 'The Historian',
+        cap: '\u201cDo NOT change 1559!\u201d A man in a plain coat is jumping up and down at the barrier. Nobody at court can see him. Jack calmly keeps polishing his lance. The man slows down, takes a breath, and lets out a long sigh.',
+      },
+      {
+        img: 'ch6-paris.jpg',
+        d: 5.6,
+        cap: 'The Scots Guard rides at the king in the last pass. The lance comes in low and fast where no lance should be. Jack is already moving. The little brass wing on Leonardo\u2019s helm takes the splinters, and the king sits up in the royal box, alive.',
+      },
+      {
+        img: 'ch6-paris.jpg',
+        d: 5.2,
+        cap: 'In the front row a man in outlandish short clothes is eating an apple. He opens his mouth to say something about Pavia, looks at Jack, and closes it again. Nobody at court can see him either.',
+      },
+      {
+        img: 'ch6-battle.jpg',
+        d: 5.6,
+        cap: 'That night the news comes from Sampsonne. The Baron of Vaudrecourt has gathered champions and a weak claim, and the lists below the castle wall are the battlefield now. The road from Paris is not long. The last rider on them is the one Jack has been looking for since 1515.',
+      },
+    ],
+  },
+
+  finalWin: {
+    id: 'finalWin',
+    shots: [
+      {
+        img: 'ch6-final.jpg',
+        d: 5.4,
+        sfx: 'crowdMurmur',
+        cap: 'The last pass of the last tilt. Lord Bart Sheen is healed and sober and rides at his true best \u2014 luck is no longer needed. Then his feet leave the stirrups, and he lands in the sand at Sampsonne with a sound like an old friend come home.',
+      },
+      {
+        img: 'ch6-final.jpg',
+        d: 5.2,
+        sfx: 'harp',
+        who: 'Bart',
+        cap: '\u201cThe sun was in my goblet,\u201d says Bart, sitting up in the sand and laughing. Then, quieter, so only the lists can hear: \u201cI knew you would come, my boy.\u201d',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.8,
+        sfx: 'harp',
+        cap: 'The Baron\u2019s claim folds with the last lance. Bart hands his cousin a purse and tells him to go home, and the Baron does not hear it. The knight and the squire ride out together. There is a goblet in the saddlebag, and the road goes anywhere.',
+      },
+    ],
+  },
+
+  finalLose: {
+    id: 'finalLose',
+    shots: [
+      {
+        img: 'ch6-final.jpg',
+        d: 5.4,
+        sfx: 'thump',
+        cap: 'The last pass of the last tilt comes back faster than any lance Jack has ever met. He lands in the sand at Sampsonne. Above him, Lord Bart Sheen sits straight in the saddle, healed and sober and unbeaten.',
+      },
+      {
+        img: 'ch6-final.jpg',
+        d: 5.6,
+        who: 'Bart',
+        cap: 'Bart rides back slowly, looking down at the boy he knocked down \u2014 at every pass the boy got through, at how hard he fought. Then he turns his horse to face the Baron\u2019s stand. \u201cThe boy has paid,\u201d he says. \u201cAll of it. The debt is mine.\u201d',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.8,
+        sfx: 'harp',
+        cap: 'The Baron is still asking where his champion is going. Bart leans down from the saddle and lifts his visor to the knight in the dust. \u201cWell, my boy,\u201d he says. \u201cYou look like you could use a drink.\u201d',
+      },
+    ],
+  },
+
+  finalYield: {
+    id: 'finalYield',
+    shots: [
+      {
+        img: 'ch6-final.jpg',
+        d: 5.4,
+        cap: 'The last pass of the last tilt. The squire reins in before the distance closes. He walks his horse to the barrier, lifts his visor, and speaks \u2014 not to Bart, but to the Baron of Vaudrecourt. It is the first time he has spoken to anyone but his knight.',
+      },
+      {
+        img: 'ch6-final.jpg',
+        d: 5.8,
+        who: 'The Squire',
+        cap: '\u201cSurgeons, Paris: paid,\u201d he says. \u201cSquire: received.\u201d He reads the ledger aloud, every line, to the whole lists. The Baron\u2019s steward goes pale. The nobles turn. The champions ask about back pay.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.8,
+        sfx: 'harp',
+        cap: 'The Baron is exposed, the claim is in the sand, and the crown is being handed by Bart to a passing footman who does not know what to do with it. Bart looks at his squire and grins. \u201cYou can talk?\u201d he says. \u201cNow and then,\u201d says the squire, and the lists will never be quiet about it.',
+      },
+    ],
+  },
 };
 
 /* --------------------------------------------------------------- plates */

@@ -9,6 +9,8 @@ import {
   CH2_FINALE,
   CH3_FINALE,
   CH4_FINALE,
+  CH5_FINALE,
+  CH6_ENDINGS,
   storyFor,
   storyKey,
 } from './story.js';
@@ -536,6 +538,8 @@ function endMatch(res) {
   match = null;
   document.body.classList.remove('in-match');
   const ps = playerStats(save.up, save);
+  const list = rivalsNow();
+  const isFinal = !!chNow().final && res.rival.id === list[list.length - 1].id;
 
   const firstClear = !!res.win && !winsNow().includes(res.rival.id);
   const gold = goldEarn(save, {
@@ -554,13 +558,18 @@ function endMatch(res) {
   save.gold += gold;
   save.tokens += tokens;
   save.runs += 1;
+  if (isFinal) {
+    // Losing the last joust is one of its endings, not a dead end.
+    save.finalPath = res.win ? 'win' : 'lose';
+    if (!winsNow().includes(res.rival.id)) winsNow().push(res.rival.id);
+  }
   saveGame(save);
   Sfx.coin();
   if (res.win) Sfx.fanfare();
   else Sfx.defeat();
   updateTitle();
 
-  if (res.win && winsNow().length >= rivalsNow().length) {
+  if ((res.win && winsNow().length >= list.length) || isFinal) {
     finishChapter(chNow().n);
     return;
   }
@@ -588,17 +597,28 @@ const CHAPTER_OPENINGS = {
   2: { seen: 'ch2Seen', key: 'knighthood', scene: 'knighthood' },
   3: { seen: 'ch3Seen', key: 'open', scene: 'cloth' },
   4: { seen: 'ch4Seen', key: 'open', scene: 'pavia' },
+  5: { seen: 'ch5Seen', key: 'open', scene: 'fontaine' },
+  6: { seen: 'ch6Seen', key: 'open', scene: 'paris1559' },
 };
 
 const CHAPTER_ENDINGS = {
   2: { seen: 'ch2Seen', key: 'inn', scene: 'inn', card: CH2_FINALE },
   3: { seen: 'ch3Seen', key: 'end', scene: 'clothEnd', card: CH3_FINALE },
   4: { seen: 'ch4Seen', key: 'end', scene: 'fakedeath', card: CH4_FINALE },
+  5: { seen: 'ch5Seen', key: 'end', scene: 'crown', card: CH5_FINALE },
 };
+
+// The Final Joust has three endings (docs/FINAL_JOUST.md): win it, lose it, or
+// yield it. Each one has its own closing scene and its own end card.
+const FINAL_SCENES = { win: 'finalWin', lose: 'finalLose', yield: 'finalYield' };
+
+function finalCard() {
+  return CH6_ENDINGS[save.finalPath] || CH6_ENDINGS.win;
+}
 
 // Gear a skipped house starts with: roughly what a player who had ridden that
 // far would plausibly own.
-const OPENING_LEVEL = { 2: 1, 3: 3, 4: 4 };
+const OPENING_LEVEL = { 2: 1, 3: 3, 4: 4, 5: 5, 6: 5 };
 
 /**
  * A shortcut for anyone who wants a later chapter without the ride there: it
@@ -662,8 +682,23 @@ function finishChapter(n) {
     showStory(FINALE_BEATS, () => show('scr-champion'));
     return;
   }
-  const cfg = CHAPTER_ENDINGS[n];
   const card = () => showEndCard(n);
+  // The Final Joust: the closing scene and the card follow the way it ended.
+  // Each path is remembered, so a replayed tilt can show another ending.
+  if (n === CHAPTERS.length) {
+    const path = CH6_ENDINGS[save.finalPath] ? save.finalPath : 'win';
+    save.ch6Seen = save.ch6Seen || {};
+    const key = 'end:' + path;
+    if (save.ch6Seen[key]) {
+      card();
+      return;
+    }
+    save.ch6Seen[key] = true;
+    saveGame(save);
+    playScene(SCENES[FINAL_SCENES[path]], card);
+    return;
+  }
+  const cfg = CHAPTER_ENDINGS[n];
   if (!cfg) {
     card();
     return;
@@ -679,22 +714,25 @@ function finishChapter(n) {
 }
 
 function showEndCard(n) {
-  const card = CHAPTER_ENDINGS[n].card;
+  const card = n === CHAPTERS.length ? finalCard() : CHAPTER_ENDINGS[n].card;
   $('paris-kicker').textContent = card.kicker;
   $('paris-title').textContent = card.title;
   $('paris-text').textContent = card.text;
-  $('paris-next').textContent = card.nextTitle;
-  $('paris-next-text').textContent = card.nextText;
+  $('paris-next').textContent = card.nextTitle || '';
+  $('paris-next-text').textContent = card.nextText || '';
   $('paris-gold').textContent = save.gold;
   $('paris-tokens').textContent = save.tokens;
   $('paris-runs').textContent = save.runs;
+  const nextBox = $('paris-next').parentElement;
   const next = $('btn-paris-next');
   if (n < CHAPTERS.length) {
+    nextBox.hidden = false;
     next.hidden = false;
     next.dataset.next = String(n + 1);
-    next.textContent = n === 2 ? 'To the Cloth of Gold \u203A' : 'To Pavia \u203A';
+    next.textContent = (card.nextLabel || 'To ' + CHAPTERS[n].title) + ' \u203A';
   } else {
     next.hidden = true;
+    nextBox.hidden = true;
   }
   $('btn-paris-lists').textContent = n === 2 ? 'Back to the ring' : 'Back to the lists';
   show('scr-paris');
@@ -938,11 +976,34 @@ document.querySelectorAll('[data-back]').forEach((btn) => {
   });
 });
 
+function isFinalTilt() {
+  const list = rivalsNow();
+  return !!chNow().final && !!currentRival && currentRival.id === list[list.length - 1].id;
+}
+
+// Yield: the third way out of the Final Joust (docs/FINAL_JOUST.md). The
+// squire yields the tilt and speaks \u2014 the once he does not speak to Bart.
+function yieldFinal() {
+  match = null;
+  document.body.classList.remove('in-match');
+  save.finalPath = 'yield';
+  if (currentRival && !winsNow().includes(currentRival.id)) winsNow().push(currentRival.id);
+  saveGame(save);
+  updateTitle();
+  finishChapter(chNow().n);
+}
+
 $('btn-pause').addEventListener('click', () => {
   if (!match) return;
   Sfx.ui();
   match.paused = true;
+  $('btn-yield').hidden = !isFinalTilt();
   show('scr-pause');
+});
+
+$('btn-yield').addEventListener('click', () => {
+  Sfx.ui();
+  yieldFinal();
 });
 
 $('btn-resume').addEventListener('click', () => {
