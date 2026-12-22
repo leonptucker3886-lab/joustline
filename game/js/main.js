@@ -656,9 +656,10 @@ function renderIdle(t) {
   ctx.clearRect(0, 0, W, H);
   const groundY = H * 0.72;
   Art.drawArena(ctx, { W, H, t, scroll: t * 64, groundY });
-  const k = Math.min((H * 0.19) / Art.ART_H, (W * 0.3) / 104);
+  // The two riders wait at their own ends of the lists.
+  const k = Math.min((H * 0.15) / Art.ART_H, (W * 0.23) / 104);
   Art.drawKnight(ctx, {
-    x: W * 0.24,
+    x: W * 0.2,
     y: groundY,
     k,
     facing: 1,
@@ -668,7 +669,7 @@ function renderIdle(t) {
     couch: 0.12,
   });
   Art.drawKnight(ctx, {
-    x: W * 0.78,
+    x: W * 0.8,
     y: groundY,
     k,
     facing: -1,
@@ -1114,3 +1115,20 @@ window.addEventListener('orientationchange', () => setTimeout(resize, 140));
 if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
 updateTitle();
 requestAnimationFrame(loop);
+
+// The title crest: the hand-painted black shield with the white castle.
+function paintTitleCrest() {
+  const cv = $('title-crest');
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = 92;
+  const ch = 115;
+  cv.width = Math.round(cw * dpr);
+  cv.height = Math.round(ch * dpr);
+  cv.style.width = cw + 'px';
+  cv.style.height = ch + 'px';
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawCrest(g, { x: cw / 2, y: ch * 0.46, r: ch * 0.38 });
+}
+paintTitleCrest();
