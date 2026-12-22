@@ -11,7 +11,10 @@ Chapters One and Two are playable:
 
 ```bash
 npm start        # http://localhost:3000/game/
+npm run simulate # Chapter Two tilt win rates against the live combat maths
 ```
+
+- `tests/ch2-sim.mjs` — Monte Carlo balance simulation for the Chapter Two ring (see [docs/BALANCE_LOG.md](docs/BALANCE_LOG.md)).
 
 - `game/` — the game (vanilla JS, canvas, no build step). Mobile-first portrait, one thumb.
 - `prototype/` — the old opening/doctor cutscene prototypes and the tap-timing joust, kept for reference.

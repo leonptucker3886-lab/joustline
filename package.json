@@ -1,11 +1,12 @@
 {
   "name": "joustline",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Joustline - mobile-first comedic jousting game (Chapters One and Two: the Amboise ladder and the Paris ring)",
   "scripts": {
     "start": "node game/tools/serve.mjs 3000",
-    "test": "node tests/ladder.test.js"
+    "test": "node tests/ladder.test.js",
+    "simulate": "node tests/ch2-sim.mjs"
   },
   "license": "UNLICENSED"
 }
