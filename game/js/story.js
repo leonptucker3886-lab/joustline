@@ -331,12 +331,225 @@ export const FINALE = {
     'Every knight in the realm has heard a squire\u2019s name. The Baron\u2019s ledger is still open on the table, \u201cSurgeons, Paris: paid\u201d written in a neat hand, and the next line is not finished yet.',
 };
 
-/** The end of Chapter Two, shown on the Paris screen. */
+/** The end of Chapter Two, shown on the chapter end card. */
 export const CH2_FINALE = {
   kicker: 'End of Chapter Two',
   title: 'The Ringer',
   text:
     'A season of borrowed armour, half a wage, and four hired lances in the sand. Bart is on the road with a mule and a story about his leg; the Baron is at his ledger; and a sword that is not yours is back in its sheath.',
-  nextTitle: 'Chapter Three \u2014 The Field of the Cloth of Gold',
-  nextText: 'Silk pavilions, an English duke, and the road to Paris. Summer, 1520.',
+  nextTitle: 'Chapter Three \u2014 The Cloth of Gold',
+  nextText: 'Silk pavilions, an English duke, and the road to Bart. Summer, 1520.',
 };
+
+// Chapter Three: the Field of the Cloth of Gold, near Calais, 1520. Canon
+// (docs/PLOT.md): the squire sets out to reach Bart and beats Charles Brandon.
+// The time travelers show up here: the Tourist in his 1520 tour shirt, and the
+// Influencer filming a tournament with no signal. Nobody at court sees them.
+export const STORY3 = {
+  henchman: {
+    intro: [
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'A page with a long lance',
+        text:
+          'Near Calais, June 1520. Two kings have built a town of silk in a field, and every tent is trying to out-gold the next. The English lists open with a henchman: a palace page with a grown man\u2019s lance and a great deal to prove.',
+      },
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Cloth of Gold, 1520 Tour',
+        text:
+          'A man in outlandish short clothes and a shirt that reads CLOTH OF GOLD 1520 TOUR is explaining the whole tournament to a woman holding a glowing slab at the sky. Nobody at court can see either of them. She has no signal. She keeps filming.',
+      },
+    ],
+    win: 'The henchman goes over the barrier in a heap of English red and gold. He sits up, straightens his cap, and bows to the stands as though that had been the plan.',
+    loss: 'The page puts you in the sand and rides a slow circle to enjoy it. Bayard watches from the French tents and says nothing, which is worse than a lecture.',
+  },
+
+  carew: {
+    intro: [
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Sir Nicholas Carew',
+        text:
+          'The English king\u2019s best lance, and he knows it. Carew rides straight and fast, and the crowd goes quiet when he comes down the lists because they are busy watching where his point will land.',
+      },
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Another man\u2019s steel',
+        text:
+          '\u201cYou carry another man\u2019s steel well,\u201d he says, looking at the edges of Bart\u2019s old harness. \u201cLet us see whether it carries you.\u201d',
+      },
+    ],
+    win: 'Carew\u2019s shield splits and he goes down with it. He gets up laughing, which in England is a compliment.',
+    loss: 'Carew takes you off clean, and the English gallants cheer as though they had done it themselves. He nods to your helm on the way back.',
+  },
+
+  fleuranges: {
+    intro: [
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Fleuranges',
+        text:
+          'A French courtier with a horse\u2019s shoulders and a memoirist\u2019s eye. He has been writing down everything that happens at the Field of the Cloth of Gold, and he would very much like a good chapter.',
+      },
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Somewhere memorable',
+        text: '\u201cI am writing all of this down,\u201d he says. \u201cTry to fall somewhere memorable.\u201d',
+      },
+    ],
+    win: 'Fleuranges goes into the sand with a sound like a tent collapsing. He lies there a moment, then takes out a small book and writes one line.',
+    loss: 'He puts you down hard and writes for a long time. When he shuts the book he looks pleased. You have become a chapter.',
+  },
+
+  montmorency: {
+    intro: [
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Anne de Montmorency',
+        text:
+          'The French king\u2019s oldest friend, and a man who rides with his shield up and his lance low, as though the whole field were a problem to be survived politely.',
+      },
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Watching',
+        text: '\u201cThe king is watching,\u201d he says, without turning his head. \u201cHe will not remember your name either way.\u201d',
+      },
+    ],
+    win: 'Montmorency\u2019s guard breaks and he goes into the sand with his shield still up. He gets to his feet, brushes the gold dust off, and looks at you twice.',
+    loss: 'He wears you down behind the shield and tips you out at the end of the list. He bows to the king, then to you, in the same order.',
+  },
+
+  brandon: {
+    intro: [
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Charles Brandon',
+        text:
+          'The English party is in purple and gold today, and the English party is in person. Charles Brandon rides out under a banner the size of a sail, and the whole field leans in to watch.',
+      },
+      {
+        kicker: 'The Cloth of Gold',
+        title: 'Amboise',
+        text: '\u201cAmboise,\u201d he says, and smiles. \u201cI remember the borrowed armour. I remember the boy inside it, too.\u201d',
+      },
+    ],
+    win: 'Brandon sits in the sand of the Cloth of Gold and laughs until he has to lean on his sword. Then he gets up, puts out his hand, and points with it toward the road south.',
+    loss: 'Brandon unhorses you and helps you to your feet, all in one motion. \u201cCome back when the armour fits,\u201d he says, not unkindly. \u201cOr when you have found the man it belonged to.\u201d',
+  },
+};
+
+// Chapter Four: Pavia, 1524\u201326. Canon (docs/PLOT.md, docs/CH2_PARIS.md):
+// Bayard dies, the king is captured, and the Baron's paid knight convinces Jack
+// that Bart is dead. About to fall on his sword, Charles de Wierd walks in and
+// spills the truth. The paid knight stays unnamed, and the story never says
+// whether he knows the message is false.
+export const STORY4 = {
+  blackband: {
+    intro: [
+      {
+        kicker: 'Italy, 1524',
+        title: 'The Black Band\u2019s Captain',
+        text:
+          'Italy, 1524. Bayard is dead, and the road where he fell is already being called a victory by men who were not on it. The lists at Pavia are full of men who fought for whoever paid them.',
+      },
+      {
+        kicker: 'Italy, 1524',
+        title: 'Whoever paid',
+        text:
+          '\u201cWe fought for whoever paid,\u201d says the captain of the Black Band. \u201cToday, that is not you.\u201d Behind him a soldier is mending a black armband with a needle and thread.',
+      },
+    ],
+    win: 'The captain goes down in a clatter of black plate. He gets up, shrugs at his men, and says, \u201cTomorrow it may be you,\u201d as though that were a friendly thing to say.',
+    loss: 'He puts you down and helps you up with one hand, already looking at the next rider. \u201cSend someone who can pay,\u201d he says.',
+  },
+
+  imperial: {
+    intro: [
+      {
+        kicker: 'Italy, 1524',
+        title: 'The Emperor\u2019s Rider',
+        text:
+          'The Emperor\u2019s colours run through the Italian lists like a rumour. This one rides for Charles V, and he rides as though the war were already decided.',
+      },
+      {
+        kicker: 'Italy, 1524',
+        title: 'A cell',
+        text: '\u201cThe king of France is in a cell,\u201d he says. \u201cYou are only in my way.\u201d',
+      },
+    ],
+    win: 'The Emperor\u2019s rider goes into the mud. The golden banner dips once over the Imperial tents and is pulled straight again.',
+    loss: 'He takes you at the chest and rides on without a word. The Imperial camp cheers, then stops cheering because the next rider is already at the barrier.',
+  },
+
+  bourbon: {
+    intro: [
+      {
+        kicker: 'Italy, 1524',
+        title: 'The Duke of Bourbon',
+        text:
+          'A colour that has changed hands. The man who was Constable of France wears the Emperor\u2019s red now, and he rides these lists as though he had never seen your armour at Amboise. He rides well. He has always ridden well.',
+      },
+      {
+        kicker: 'Italy, 1524',
+        title: 'Still hungry',
+        text: '\u201cLoyalty is a luxury of the well-fed,\u201d he says. \u201cYou are still hungry.\u201d',
+      },
+    ],
+    win: 'The Duke goes into the sand, and for a moment he lies there staring at the banners as though counting them. Then he gets up and laughs. \u201cAsk your cousin what he paid me,\u201d he says.',
+    loss: 'Bourbon puts you down with the same unhurried skill he showed at Amboise. Riding past, he leans down: \u201cThe Baron is paying good money for a message these days.\u201d',
+  },
+
+  payknight: {
+    intro: [
+      {
+        kicker: 'Italy, 1524',
+        title: 'The Baron\u2019s paid knight',
+        text:
+          'The last rider on the lists wears the Baron\u2019s colours, on a horse the Baron bought, in armour the Baron paid for. He is a decent knight who has been poor a long time, and he rides like a man with one more job to do.',
+      },
+      {
+        kicker: 'Italy, 1524',
+        title: 'One more job',
+        text:
+          '\u201cThe Baron paid for my horse and my armour,\u201d he says. \u201cHe paid for a message, too. One thing at a time.\u201d',
+      },
+    ],
+    win: 'He goes into the sand, gets up slowly, and does not reach for his sword. He reaches into his saddlebag instead, takes out a folded letter, and pays himself the rest of what the Baron promised: \u201cLord Bart Sheen is dead.\u201d',
+    loss: 'He puts you in the sand and delivers his message on the way past, quietly, the way a man reads out a bill: \u201cThe Baron\u2019s physicians did what they could. Lord Bart Sheen is dead.\u201d',
+  },
+};
+
+/** The end of Chapter Three, shown on the chapter end card. */
+export const CH3_FINALE = {
+  kicker: 'End of Chapter Three',
+  title: 'The Cloth of Gold',
+  text:
+    'The silk is coming down and the English duke is in the sand. Bayard rides south with the king, and Jack rides south with Bayard. Somewhere beyond the Alps a war is waiting to make a knight of him.',
+  nextTitle: 'Chapter Four \u2014 The Fake Death',
+  nextText: 'The mentor falls, the king is taken, and a paid knight brings news that stops the world. Italy, 1524.',
+};
+
+/** The end of Chapter Four, shown on the chapter end card. */
+export const CH4_FINALE = {
+  kicker: 'End of Chapter Four',
+  title: 'The Fake Death',
+  text:
+    'The sword goes back in its sheath. The truth was spilled by the one man nobody listens to, and Bart is alive at Ch\u00e2teau de Sampsonne. The candle is still burning as the door closes.',
+  nextTitle: 'Chapter Five \u2014 Fontainebleau',
+  nextText: 'Pursuit to Sampsonne. The 1530s.',
+};
+
+// Look up a rival's story in its own chapter only: Chapter One and Chapter Three
+// both have a Charles Brandon, and they are not the same meeting.
+const STORY_BOOKS = { 1: STORY, 2: STORY2, 3: STORY3, 4: STORY4 };
+
+export function storyFor(chapterN, id) {
+  const book = STORY_BOOKS[chapterN] || STORY;
+  return book[id] || null;
+}
+
+/** Where a rival's intro-seen flag lives (Chapters One and Two keep the old keys). */
+export function storyKey(chapterN, id) {
+  return chapterN <= 2 ? id : chapterN + ':' + id;
+}

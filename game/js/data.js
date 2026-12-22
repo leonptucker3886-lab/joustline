@@ -81,6 +81,40 @@ export const CH2_RULES = {
   strikeTime: 1.25,
 };
 
+/**
+ * Chapters Three and Four keep the ring's guard-and-read rules and push the
+ * tune a little further: the helm is worth less, the guard is a touch tighter,
+ * and the clocks are shorter. Everything stays in data so the earlier
+ * chapters keep the balance they shipped with.
+ */
+export const CH3_RULES = {
+  id: 'ch3',
+  goodBand: 0.16,
+  perfectScale: 0.8,
+  perfectAim: 1.07,
+  zoneMult: { helm: 1.3, chest: 0.98, shield: 0.9 },
+  learn: 2,
+  guardAbsorb: 0.86,
+  guardCut: 0.82,
+  guardDeflect: 0.1,
+  aimTime: 1.6,
+  strikeTime: 1.2,
+};
+
+export const CH4_RULES = {
+  id: 'ch4',
+  goodBand: 0.16,
+  perfectScale: 0.8,
+  perfectAim: 1.08,
+  zoneMult: { helm: 1.25, chest: 1.0, shield: 0.9 },
+  learn: 1,
+  guardAbsorb: 0.86,
+  guardCut: 0.82,
+  guardDeflect: 0.11,
+  aimTime: 1.6,
+  strikeTime: 1.15,
+};
+
 /** How each rival actually rides. Weights are for the three plates. */
 const RIVAL_STYLES = {
   classic: { helm: 0.2, shield: 0.34, speed: 0.42, gain: 0.55, accuracy: 0.03, jitter: 0.14 },
@@ -506,22 +540,232 @@ export const CH2_RIVALS = [
   },
 ];
 
+/*
+ * Chapter Three: the Field of the Cloth of Gold, near Calais, 1520. Canon
+ * (docs/PLOT.md): the squire sets out to reach Bart and beats Charles Brandon.
+ * The English king's household and the French camp supply the rest of the
+ * lists. The field is also where the time travelers show up: a man in cargo
+ * shorts with a "Cloth of Gold 1520 Tour" shirt, and a woman livestreaming to
+ * nobody. Nobody at court can see either of them.
+ */
+export const CH3_RIVALS = [
+  {
+    id: 'henchman',
+    name: 'The English Henchman',
+    house: 'A page with a grown man\u2019s lance',
+    hp: 200,
+    lance: 31,
+    skill: 0.56,
+    reward: 520,
+    style: 'classic',
+    tell: 'Straight down the middle and quick about it. A steady lance answers him.',
+    taunt: 'The English king sent his best. Then he sent me, so his best could watch.',
+    pal: { horse: '#3b3a44', horseDark: '#22212a', cloth: '#7a2230', cloth2: '#e8c96a', plate: '#cdd3dd', plateDark: '#788090', plume: '#f0e4c2' },
+  },
+  {
+    id: 'carew',
+    name: 'Sir Nicholas Carew',
+    house: 'The English king\u2019s best lance',
+    hp: 226,
+    lance: 34,
+    skill: 0.66,
+    reward: 620,
+    style: 'fencer',
+    tell: 'Fast and straight, and he never aims where he looked.',
+    taunt: 'You carry another man\u2019s steel well. Let us see whether it carries you.',
+    pal: { horse: '#3a2f2f', horseDark: '#211a1a', cloth: '#1f4f8f', cloth2: '#e6c35a', plate: '#d6dbe4', plateDark: '#7e8594', plume: '#dfe8ff' },
+  },
+  {
+    id: 'fleuranges',
+    name: 'Fleuranges',
+    house: 'A French memoir with a lance',
+    hp: 210,
+    lance: 31,
+    skill: 0.58,
+    reward: 720,
+    style: 'brute',
+    tell: 'All weight and height. He only ever swings at the helm.',
+    taunt: 'I am writing all of this down. Try to fall somewhere memorable.',
+    pal: { horse: '#4a3a2a', horseDark: '#2a2117', cloth: '#6b5230', cloth2: '#e0d6b8', plate: '#b9b3a2', plateDark: '#6e6a5c', plume: '#e8dfc4' },
+  },
+  {
+    id: 'montmorency',
+    name: 'Anne de Montmorency',
+    house: 'The French king\u2019s oldest friend',
+    hp: 256,
+    lance: 36,
+    skill: 0.74,
+    reward: 820,
+    style: 'guard',
+    tell: 'Shield up, lance low. Break the guard or wear out your arm.',
+    taunt: 'The king is watching. He will not remember your name either way.',
+    pal: { horse: '#33313a', horseDark: '#1d1c22', cloth: '#24543f', cloth2: '#e3cf8a', plate: '#c6cec9', plateDark: '#727a76', plume: '#efe2ab' },
+  },
+  {
+    id: 'brandon',
+    name: 'Charles Brandon',
+    house: 'The English party, in person',
+    hp: 232,
+    lance: 35,
+    skill: 0.8,
+    reward: 1000,
+    style: 'reader',
+    tell: 'He reads the line you rode last pass, and rides the one that beats it.',
+    taunt: 'Amboise, was it? I remember the borrowed armour. I remember the boy inside it.',
+    learn: 1,
+    pal: { horse: '#463548', horseDark: '#2a1f2c', cloth: '#6b3f9e', cloth2: '#e3d5ff', plate: '#d5d3e6', plateDark: '#7f7c99', plume: '#c9a6ff' },
+  },
+];
+
+/*
+ * Chapter Four: Pavia, 1524\u201326. Canon (docs/PLOT.md, docs/CH2_PARIS.md):
+ * Bayard dies, the king is captured, and the Baron's paid knight convinces
+ * Jack that Bart is dead. The lists at Pavia are the last rung before the
+ * sword, and the paid knight is the last rider on them. He is deliberately
+ * unnamed: the canon leaves open whether he knows the message is false.
+ */
+export const CH4_RIVALS = [
+  {
+    id: 'blackband',
+    name: 'The Black Band\u2019s Captain',
+    house: 'A mercenary company with a good tailor',
+    hp: 190,
+    lance: 30,
+    skill: 0.55,
+    reward: 640,
+    style: 'brute',
+    tell: 'All weight and height. He only ever swings at the helm.',
+    taunt: 'We fought for whoever paid. Today, that is not you.',
+    pal: { horse: '#26242a', horseDark: '#141317', cloth: '#232126', cloth2: '#8c8f96', plate: '#9da2aa', plateDark: '#555a62', plume: '#cfd3d9' },
+  },
+  {
+    id: 'imperial',
+    name: 'The Emperor\u2019s Rider',
+    house: 'Charles V\u2019s colours, as far as Italy',
+    hp: 236,
+    lance: 35,
+    skill: 0.74,
+    reward: 760,
+    style: 'fencer',
+    tell: 'Fast and straight: the chest, every pass, and never a wasted inch.',
+    taunt: 'The king of France is in a cell. You are only in my way.',
+    pal: { horse: '#3e332a', horseDark: '#221c16', cloth: '#b08a2e', cloth2: '#2b2630', plate: '#d0cbbd', plateDark: '#7c786c', plume: '#2b2630' },
+  },
+  {
+    id: 'bourbon',
+    name: 'The Duke of Bourbon',
+    house: 'A colour that has changed hands',
+    hp: 244,
+    lance: 35,
+    skill: 0.8,
+    reward: 840,
+    style: 'reader',
+    tell: 'He learns the plate you favour and guards it. Keep changing your line.',
+    taunt: 'Loyalty is a luxury of the well-fed. You are still hungry.',
+    learn: 2,
+    pal: { horse: '#4d4238', horseDark: '#2e261f', cloth: '#a83a2e', cloth2: '#f0d9a0', plate: '#e2e5e8', plateDark: '#8b8f95', plume: '#f0d9a0' },
+  },
+  {
+    id: 'payknight',
+    name: 'The Baron\u2019s Paid Knight',
+    house: 'He brings a horse, a purse, and a message',
+    hp: 222,
+    lance: 34,
+    skill: 0.8,
+    reward: 1100,
+    style: 'reader',
+    tell: 'He watches where you strike, and guards it. Keep changing your line.',
+    taunt: 'The Baron paid for my horse and my armour. He paid for a message, too. One thing at a time.',
+    learn: 1,
+    pal: { horse: '#241f22', horseDark: '#12100f', cloth: '#1d1a1f', cloth2: '#8f1f2a', plate: '#5d5a63', plateDark: '#35323a', plume: '#c22a35' },
+  },
+];
+
+/** The four chapters, in order. Each one is its own lists, rivals and tune. */
+export const CHAPTERS = [
+  {
+    n: 1,
+    name: 'Chapter One',
+    title: 'The First Lance',
+    lists: 'The Lists at Amboise',
+    head: 'The Lists',
+    when: 'Montr\u00e9sor, 1515',
+    blurb: 'The cramp, the Doctor, the Trick, and six riders at the fair.',
+    lede: 'Six riders stand between this house and its honour. Each one rides harder and hits heavier, and every one you unhorse writes a new charge into your arms.',
+    rivals: RIVALS,
+    rules: CH1_RULES,
+  },
+  {
+    n: 2,
+    name: 'Chapter Two',
+    title: 'The Ringer',
+    lists: 'The Ring at Paris',
+    head: 'The Ring',
+    when: 'Paris, 1516',
+    blurb: 'Baron-taken armour, half a wage, and four hired lances in the ring.',
+    lede: 'A season of ringers: hired lances in borrowed colours, half a purse on the steps, and men who learn the plate you keep hitting. Change your line or lose the tilt.',
+    rivals: CH2_RIVALS,
+    rules: CH2_RULES,
+  },
+  {
+    n: 3,
+    name: 'Chapter Three',
+    title: 'The Cloth of Gold',
+    lists: 'The Field of the Cloth of Gold',
+    head: 'The Cloth of Gold',
+    when: 'Near Calais, 1520',
+    blurb: 'Silk pavilions, an English duke, and a road that leads to Bart.',
+    lede: 'The lists are silk and the ground is churned gold. English lances, French lances, and a duke who remembers your armour. Every rival here guards the plate you keep hitting \u2014 change your line.',
+    rivals: CH3_RIVALS,
+    rules: CH3_RULES,
+  },
+  {
+    n: 4,
+    name: 'Chapter Four',
+    title: 'The Fake Death',
+    lists: 'The Lists at Pavia',
+    head: 'Pavia',
+    when: 'Pavia, 1524',
+    blurb: 'The mentor falls, the king is taken, and a message cuts deeper than a lance.',
+    lede: 'A war in Italy, a company to feed, and men who have learned the same trick: guard the plate you favour. Win the lists, and a message waits at the end of them.',
+    rivals: CH4_RIVALS,
+    rules: CH4_RULES,
+  },
+];
+
+/** Clamp a save's chapter to the chapters the game actually has. */
+export function chapterNumber(save) {
+  const n = save && Number.isFinite(save.chapter) ? Math.floor(save.chapter) : 1;
+  return Math.max(1, Math.min(CHAPTERS.length, n));
+}
+
 /** The chapter you are riding: its lists, its rivals, and its rules. */
 export function chapterOf(save) {
-  const two = !!save && save.chapter === 2;
-  return two
-    ? { n: 2, name: 'Chapter Two', title: 'The Ringer', lists: 'The Ring at Paris', rivals: CH2_RIVALS, rules: CH2_RULES }
-    : { n: 1, name: 'Chapter One', title: 'The First Lance', lists: 'The Lists at Amboise', rivals: RIVALS, rules: CH1_RULES };
+  return CHAPTERS[chapterNumber(save) - 1];
 }
 
 /** Where this chapter's wins live. Returns the live array, so push works. */
 export function beatenIn(save) {
   if (!save) return [];
-  if (save.chapter === 2) {
-    if (!Array.isArray(save.beaten2)) save.beaten2 = [];
-    return save.beaten2;
-  }
-  return save.beaten;
+  const n = chapterNumber(save);
+  const key = n === 1 ? 'beaten' : 'beaten' + n;
+  if (!Array.isArray(save[key])) save[key] = [];
+  return save[key];
+}
+
+/** Has every rival of chapter n been unhorsed? */
+export function chapterComplete(save, n) {
+  if (!save || n < 1 || n > CHAPTERS.length) return false;
+  const probe = { chapter: n, beaten: save.beaten, beaten2: save.beaten2, beaten3: save.beaten3, beaten4: save.beaten4 };
+  return beatenIn(probe).length >= CHAPTERS[n - 1].rivals.length;
+}
+
+/** A chapter opens once the one before it is won, or once you have reached it. */
+export function chapterUnlocked(save, n) {
+  if (n <= 1) return true;
+  if (n > CHAPTERS.length) return false;
+  const reached = save ? Math.max(chapterNumber(save), save.maxChapter || 1) : 1;
+  return reached >= n || chapterComplete(save, n - 1);
 }
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -551,8 +795,13 @@ export function emptySave() {
     gold: 0,
     tokens: 0,
     chapter: 1,
+    maxChapter: 1,
     beaten2: [],
+    beaten3: [],
+    beaten4: [],
     ch2Seen: {},
+    ch3Seen: {},
+    ch4Seen: {},
     up: { lance: 0, armor: 0, horse: 0 },
     beaten: [],
     runs: 0,
@@ -580,10 +829,15 @@ export function loadSave() {
       up: { ...base.up, ...(parsed.up || {}) },
       coat: { ...base.coat, ...(parsed.coat || {}) },
       tokens: parsed.tokens || 0,
-      chapter: parsed.chapter === 2 ? 2 : 1,
+      chapter: Math.max(1, Math.min(CHAPTERS.length, Number.isFinite(parsed.chapter) ? Math.floor(parsed.chapter) : 1)),
+      maxChapter: Math.max(1, Math.min(CHAPTERS.length, Number.isFinite(parsed.maxChapter) ? Math.floor(parsed.maxChapter) : Number.isFinite(parsed.chapter) ? Math.floor(parsed.chapter) : 1)),
       beaten: Array.isArray(parsed.beaten) ? parsed.beaten : [],
       beaten2: Array.isArray(parsed.beaten2) ? parsed.beaten2 : [],
+      beaten3: Array.isArray(parsed.beaten3) ? parsed.beaten3 : [],
+      beaten4: Array.isArray(parsed.beaten4) ? parsed.beaten4 : [],
       ch2Seen: parsed.ch2Seen && typeof parsed.ch2Seen === 'object' ? parsed.ch2Seen : {},
+      ch3Seen: parsed.ch3Seen && typeof parsed.ch3Seen === 'object' ? parsed.ch3Seen : {},
+      ch4Seen: parsed.ch4Seen && typeof parsed.ch4Seen === 'object' ? parsed.ch4Seen : {},
       story: parsed.story && typeof parsed.story === 'object' ? parsed.story : {},
     };
   } catch {

@@ -237,6 +237,124 @@ export const SCENES = {
       },
     ],
   },
+
+  // Chapter Three: the Field of the Cloth of Gold, 1520. Canon: docs/PLOT.md
+  // (the squire beats Charles Brandon and sets out to reach Bart); docs/COMEDY.md
+  // (the Tourist and the Influencer at the Cloth of Gold).
+  cloth: {
+    id: 'cloth',
+    shots: [
+      {
+        img: 'ch3-field.jpg',
+        d: 5.0,
+        sfx: 'crowdMurmur',
+        cap: 'Near Calais, June 1520. Two kings, one field, and enough gold cloth to roof a cathedral.',
+      },
+      {
+        img: 'ch3-field.jpg',
+        d: 5.4,
+        cap: 'The English have built a palace of canvas. The French have built a bigger one out of spite. Bayard walks the lists and pretends not to be impressed.',
+      },
+      {
+        img: 'ch3-field.jpg',
+        d: 5.6,
+        cap: 'A man in outlandish short clothes explains the whole tournament to a woman holding a small glowing slab at the sky. Nobody at court can see them. She has no signal. She keeps filming.',
+      },
+      {
+        img: 'ch3-duke.jpg',
+        d: 5.0,
+        who: 'Bayard',
+        cap: '\u201cThe English duke is the one to watch. Do not try to be clever with him. You are not built for clever.\u201d',
+      },
+      {
+        img: 'ch3-duke.jpg',
+        d: 5.2,
+        who: 'Charles Brandon',
+        cap: '\u201cAmboise,\u201d says the English duke. \u201cI remember the armour. I remember the boy inside it, too.\u201d',
+      },
+    ],
+  },
+
+  clothEnd: {
+    id: 'clothEnd',
+    shots: [
+      {
+        img: 'ch3-duke.jpg',
+        d: 5.2,
+        cap: 'The English duke sits in the sand of the Cloth of Gold and laughs until he has to lean on his sword. Then he points south, where the road runs to Paris, and beyond it to Italy.',
+      },
+      {
+        img: 'ch3-road.jpg',
+        d: 5.4,
+        who: 'Bayard',
+        cap: '\u201cYou ride with me,\u201d says Bayard. \u201cThe king goes to war, and I go where the king goes. Keep your lance dry and your mouth shut.\u201d',
+      },
+      {
+        img: 'ch3-road.jpg',
+        d: 5.6,
+        cap: 'South of the silk, the road is just a road again. Bart\u2019s goblet is in the saddlebag. Jack has not drunk from it.',
+      },
+    ],
+  },
+
+  // Chapter Four: Pavia, 1524\u201326. Canon: docs/PLOT.md (Bayard dies, the king is
+  // captured, the fake-death knight and Charles de Wierd), docs/CH2_PARIS.md
+  // (the paid knight and the open question of what he knows).
+  pavia: {
+    id: 'pavia',
+    shots: [
+      {
+        img: 'ch4-pavia.jpg',
+        d: 5.2,
+        sfx: 'thump',
+        cap: 'Italy, 1524. A hand-gun finds Bayard on a road, and the bravest knight in France dies in the mud with his men around him.',
+      },
+      {
+        img: 'ch4-pavia.jpg',
+        d: 5.2,
+        cap: 'Pavia, the next spring. The king fights on foot among the walls and is taken alive. The court will spend a year learning the word \u201cransom\u201d.',
+      },
+      {
+        img: 'ch4-pavia.jpg',
+        d: 5.6,
+        cap: 'The squire who followed Bayard south is a knight with a company of his own now, in Bart\u2019s old harness let out at the shoulders. The lists at Pavia are still standing when the smoke clears.',
+      },
+    ],
+  },
+
+  fakedeath: {
+    id: 'fakedeath',
+    shots: [
+      {
+        img: 'ch4-pavia.jpg',
+        d: 5.2,
+        cap: 'The last rider goes into the sand and the lists go quiet. He does not reach for his sword. He reaches into his saddlebag, takes out a folded letter, and says the thing he was paid to say: \u201cLord Bart Sheen is dead.\u201d',
+      },
+      {
+        img: 'ch4-sword.jpg',
+        d: 5.4,
+        cap: 'The room is small, the candle short. The sword comes out of its sheath and lies across his knees. It is not the Baron\u2019s. It was never the Baron\u2019s.',
+      },
+      {
+        img: 'ch4-charles.jpg',
+        d: 4.8,
+        sfx: 'harpCut',
+        who: 'Charles de Wierd',
+        cap: '\u201cI FOUND HIM!\u201d The door bangs. \u201cAlive! At Sampsonne! Bart is ALIVE!\u201d',
+      },
+      {
+        img: 'ch4-charles.jpg',
+        d: 5.2,
+        cap: 'In the whole of Italy there is nobody to hear Charles de Wierd except the one person in the room. Charles does not notice that either.',
+      },
+      {
+        img: 'ch4-road.jpg',
+        d: 5.8,
+        sfx: 'harp',
+        cap: 'The sword goes back in its sheath. The candle is still burning when the door closes. In the morning there is a road to Ch\u00e2teau de Sampsonne, and Jack is on it.',
+      },
+    ],
+  },
 };
 
 /* --------------------------------------------------------------- plates */

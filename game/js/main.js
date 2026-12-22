@@ -3,10 +3,18 @@
 import * as Art from './art.js';
 import { drawCrest } from './crest.js';
 import { Match } from './match.js';
-import { PROLOGUE, FINALE_BEATS, STORY, STORY2, CH2_FINALE } from './story.js';
+import {
+  PROLOGUE,
+  FINALE_BEATS,
+  CH2_FINALE,
+  CH3_FINALE,
+  CH4_FINALE,
+  storyFor,
+  storyKey,
+} from './story.js';
 import { playScene, SCENES } from './scenes.js';
 import {
-  RIVALS,
+  CHAPTERS,
   UPGRADES,
   MAX_LEVEL,
   KNIGHTS,
@@ -33,6 +41,8 @@ import {
   tokenEarn,
   chapterOf,
   beatenIn,
+  chapterComplete,
+  chapterUnlocked,
 } from './data.js';
 import { Sfx, unlock, setMuted, vibrate } from './audio.js';
 
@@ -51,8 +61,8 @@ let idleT = 0;
 
 /* ------------------------------------------------------------- chapter */
 
-// Chapter One is the Amboise ladder in Bart's absence; Chapter Two is the
-// Paris ring, with its own rivals, its own tighter rules, and its own wins.
+// Each chapter has its own lists, rivals, rules and wins: Amboise, the Paris
+// ring, the Field of the Cloth of Gold, and the lists at Pavia.
 const chNow = () => chapterOf(save);
 const rivalsNow = () => chNow().rivals;
 const winsNow = () => beatenIn(save);
@@ -152,11 +162,8 @@ function isUnlocked(i) {
 function renderLadder() {
   const ch = chNow();
   $('ladder-gold').textContent = save.gold;
-  $('ladder-title').textContent = ch.n === 2 ? 'The Ring' : 'The Lists';
-  $('ladder-lede').textContent =
-    ch.n === 2
-      ? 'A season of ringers: hired lances in borrowed colours, half a purse on the steps, and men who learn the plate you keep hitting. Change your line or lose the tilt.'
-      : 'Six riders stand between this house and its honour. Each one rides harder and hits heavier, and every one you unhorse writes a new charge into your arms.';
+  $('ladder-title').textContent = ch.head;
+  $('ladder-lede').textContent = ch.lede;
   const list = $('ladder-list');
   list.innerHTML = '';
   rivalsNow().forEach((r, i) => {
@@ -412,9 +419,11 @@ function beginRival(rival) {
     show('scr-ladder');
     startMatch(rival);
   };
-  const arc = STORY2[rival.id] || STORY[rival.id];
-  if (arc && !save.story[rival.id]) {
-    save.story[rival.id] = true;
+  const ch = chNow();
+  const arc = storyFor(ch.n, rival.id);
+  const key = storyKey(ch.n, rival.id);
+  if (arc && !save.story[key]) {
+    save.story[key] = true;
     saveGame(save);
     showStory(arc.intro, enter);
     return;
@@ -552,14 +561,7 @@ function endMatch(res) {
   updateTitle();
 
   if (res.win && winsNow().length >= rivalsNow().length) {
-    if (chNow().n === 2) {
-      finishChapterTwo();
-      return;
-    }
-    $('champ-gold').textContent = save.gold;
-    $('champ-tokens').textContent = save.tokens;
-    $('champ-runs').textContent = save.runs;
-    showStory(FINALE_BEATS, () => show('scr-champion'));
+    finishChapter(chNow().n);
     return;
   }
 
@@ -572,27 +574,45 @@ function endMatch(res) {
   $('res-tokens').textContent = '+' + tokens;
   $('res-passes').textContent = res.passes;
   $('res-hp').textContent = Math.max(0, Math.round(res.youHP));
-  const arc = STORY2[res.rival.id] || STORY[res.rival.id];
+  const arc = storyFor(chNow().n, res.rival.id);
   $('res-story').textContent = arc ? (res.win ? arc.win : arc.loss) : '';
   document.querySelector('.result-card').classList.toggle('lose', !res.win);
   show('scr-result');
 }
 
-/* ------------------------------------------------------ chapter two */
+/* ---------------------------------------------------------- chapters */
+
+// Every chapter after Chapter One is met in an opening scene, then ridden
+// through its own lists. The scenes play once; the end card always shows.
+const CHAPTER_OPENINGS = {
+  2: { seen: 'ch2Seen', key: 'knighthood', scene: 'knighthood' },
+  3: { seen: 'ch3Seen', key: 'open', scene: 'cloth' },
+  4: { seen: 'ch4Seen', key: 'open', scene: 'pavia' },
+};
+
+const CHAPTER_ENDINGS = {
+  2: { seen: 'ch2Seen', key: 'inn', scene: 'inn', card: CH2_FINALE },
+  3: { seen: 'ch3Seen', key: 'end', scene: 'clothEnd', card: CH3_FINALE },
+  4: { seen: 'ch4Seen', key: 'end', scene: 'fakedeath', card: CH4_FINALE },
+};
+
+// Gear a skipped house starts with: roughly what a player who had ridden that
+// far would plausibly own.
+const OPENING_LEVEL = { 2: 1, 3: 3, 4: 4 };
 
 /**
- * A shortcut for anyone who wants the ring, not Amboise: Chapter Two starts
- * with a randomized level-1 loadout instead of bare steel, built from the
- * things a first season would plausibly have bought.
+ * A shortcut for anyone who wants a later chapter without the ride there: it
+ * starts a fresh house with a randomised loadout at the right gear level.
  */
-function skipToChapterTwo() {
+function skipToChapter(n) {
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const lvl = OPENING_LEVEL[n] || 1;
   save = emptySave();
   save.seenPrologue = true;
   save.seenChapter = true;
   save.knotDone = true;
   save.seenTutorial = true;
-  save.up = { lance: 1, armor: 1, horse: 1 };
+  save.up = { lance: lvl, armor: lvl, horse: lvl };
   save.coat = {
     field: pick(FIELDS.filter((f) => f.unlock === 0)).id,
     charge: pick(CHARGES.filter((c) => c.unlock === 0)).id,
@@ -601,53 +621,124 @@ function skipToChapterTwo() {
   save.squire = pick(SQUIRES).id;
   save.lady = pick(LADIES.filter((l) => l.unlock === 0)).id;
   applyStyle();
-  startChapterTwo();
+  beginChapter(n);
 }
 
-// To Paris: the Baron knights him against his will, hands him half a wage, and
-// puts him in the ring. The knighthood plays once.
-function startChapterTwo() {
-  save.chapter = 2;
-  save.ch2Seen = save.ch2Seen || {};
+// Enter a chapter: make it current, play its opening scene once, then open
+// its ladder. Chapter One has no opening scene here (its prologue already ran).
+function beginChapter(n) {
+  save.chapter = n;
+  save.maxChapter = Math.max(save.maxChapter || 1, n);
   saveGame(save);
   updateTitle();
 
-  const toRing = () => {
+  const toLadder = () => {
     renderLadder();
     show('scr-ladder');
   };
 
-  if (save.ch2Seen.knighthood) {
-    toRing();
+  const cfg = CHAPTER_OPENINGS[n];
+  if (!cfg) {
+    toLadder();
     return;
   }
-  save.ch2Seen.knighthood = true;
+  save[cfg.seen] = save[cfg.seen] || {};
+  if (save[cfg.seen][cfg.key]) {
+    toLadder();
+    return;
+  }
+  save[cfg.seen][cfg.key] = true;
   saveGame(save);
-  playScene(SCENES.knighthood, toRing);
+  playScene(SCENES[cfg.scene], toLadder);
 }
 
-// The ring is swept. Charles de Wierd arrives with news of Bart, and the sword
-// goes back in its sheath.
-function finishChapterTwo() {
-  save.ch2Seen = save.ch2Seen || {};
-  const toCard = () => {
-    $('paris-kicker').textContent = CH2_FINALE.kicker;
-    $('paris-title').textContent = CH2_FINALE.title;
-    $('paris-text').textContent = CH2_FINALE.text;
-    $('paris-next').textContent = CH2_FINALE.nextTitle;
-    $('paris-next-text').textContent = CH2_FINALE.nextText;
-    $('paris-gold').textContent = save.gold;
-    $('paris-tokens').textContent = save.tokens;
-    $('paris-runs').textContent = save.runs;
-    show('scr-paris');
-  };
-  if (save.ch2Seen.inn) {
-    toCard();
+// All rivals are down. Chapter One has its finale beats and champion card;
+// later chapters play a closing scene once, then show the end card.
+function finishChapter(n) {
+  if (n === 1) {
+    $('champ-gold').textContent = save.gold;
+    $('champ-tokens').textContent = save.tokens;
+    $('champ-runs').textContent = save.runs;
+    showStory(FINALE_BEATS, () => show('scr-champion'));
     return;
   }
-  save.ch2Seen.inn = true;
+  const cfg = CHAPTER_ENDINGS[n];
+  const card = () => showEndCard(n);
+  if (!cfg) {
+    card();
+    return;
+  }
+  save[cfg.seen] = save[cfg.seen] || {};
+  if (save[cfg.seen][cfg.key]) {
+    card();
+    return;
+  }
+  save[cfg.seen][cfg.key] = true;
   saveGame(save);
-  playScene(SCENES.inn, toCard);
+  playScene(SCENES[cfg.scene], card);
+}
+
+function showEndCard(n) {
+  const card = CHAPTER_ENDINGS[n].card;
+  $('paris-kicker').textContent = card.kicker;
+  $('paris-title').textContent = card.title;
+  $('paris-text').textContent = card.text;
+  $('paris-next').textContent = card.nextTitle;
+  $('paris-next-text').textContent = card.nextText;
+  $('paris-gold').textContent = save.gold;
+  $('paris-tokens').textContent = save.tokens;
+  $('paris-runs').textContent = save.runs;
+  const next = $('btn-paris-next');
+  if (n < CHAPTERS.length) {
+    next.hidden = false;
+    next.dataset.next = String(n + 1);
+    next.textContent = n === 2 ? 'To the Cloth of Gold \u203A' : 'To Pavia \u203A';
+  } else {
+    next.hidden = true;
+  }
+  $('btn-paris-lists').textContent = n === 2 ? 'Back to the ring' : 'Back to the lists';
+  show('scr-paris');
+}
+
+function renderChapters() {
+  const wrap = $('chapters-list');
+  wrap.innerHTML = '';
+  CHAPTERS.forEach((ch) => {
+    const done = chapterComplete(save, ch.n);
+    const current = chNow().n === ch.n;
+    const unlocked = chapterUnlocked(save, ch.n);
+    const btn = document.createElement('button');
+    btn.className = 'rival-row' + (done ? ' beaten' : '');
+    btn.innerHTML = `
+      <span class="rank">${done ? '&#10003;' : ROMAN[ch.n - 1]}</span>
+      <div class="body">
+        <div class="nm">${ch.name} &mdash; ${ch.title}</div>
+        <div class="hs">${ch.when} &middot; ${ch.lists}</div>
+      </div>
+      <div class="rw">${current ? 'Riding' : unlocked ? 'Enter' : 'Skip'}<small>${done ? 'done' : current ? 'now' : unlocked ? 'open' : 'not reached'}</small></div>`;
+    btn.addEventListener('click', () => {
+      if (unlocked) {
+        unlock();
+        Sfx.ui();
+        beginChapter(ch.n);
+        return;
+      }
+      requestSkip(ch.n);
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function requestSkip(n) {
+  const ch = CHAPTERS[n - 1];
+  const lvl = OPENING_LEVEL[n] || 1;
+  const ok = window.confirm(
+    `Skip straight to ${ch.name}? This starts a fresh house at ${ch.lists}, with a randomised set of level-${lvl} gear and colours.`
+  );
+  if (!ok) return;
+  unlock();
+  Sfx.ui();
+  skipToChapter(n);
 }
 
 /* ---------------------------------------------------------------- loop */
@@ -673,7 +764,7 @@ function renderIdle(t) {
     y: groundY,
     k,
     facing: -1,
-    pal: RIVALS[5].pal,
+    pal: rivalsNow()[rivalsNow().length - 1].pal,
     t: t + 1.7,
     gait: t * 3.4,
     couch: 0.12,
@@ -893,13 +984,7 @@ $('btn-champ-keep').addEventListener('click', () => {
 });
 
 function requestSkipToChapterTwo() {
-  const ok = window.confirm(
-    'Skip straight to Chapter Two? This starts a fresh house in the Paris ring, with a randomised set of level-1 gear and colours.'
-  );
-  if (!ok) return;
-  unlock();
-  Sfx.ui();
-  skipToChapterTwo();
+  requestSkip(2);
 }
 
 $('btn-skip').addEventListener('click', requestSkipToChapterTwo);
@@ -908,7 +993,7 @@ $('btn-story-skip').addEventListener('click', requestSkipToChapterTwo);
 $('btn-champ-next').addEventListener('click', () => {
   unlock();
   Sfx.ui();
-  startChapterTwo();
+  beginChapter(2);
 });
 
 $('btn-paris-lists').addEventListener('click', () => {
@@ -925,6 +1010,31 @@ $('btn-paris-armory').addEventListener('click', () => {
 });
 
 $('btn-paris-title').addEventListener('click', () => {
+  Sfx.ui();
+  updateTitle();
+  show('scr-title');
+});
+
+$('btn-paris-next').addEventListener('click', (e) => {
+  unlock();
+  Sfx.ui();
+  beginChapter(Number(e.currentTarget.dataset.next || 3));
+});
+
+$('btn-chapters').addEventListener('click', () => {
+  unlock();
+  Sfx.ui();
+  renderChapters();
+  show('scr-chapters');
+});
+
+$('btn-chapters-back').addEventListener('click', () => {
+  Sfx.ui();
+  updateTitle();
+  show('scr-title');
+});
+
+$('btn-chapters-done').addEventListener('click', () => {
   Sfx.ui();
   updateTitle();
   show('scr-title');

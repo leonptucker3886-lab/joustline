@@ -1,7 +1,7 @@
 {
-  "name": "JoustLine — Chapter One: The First Lance",
+  "name": "JoustLine",
   "short_name": "JoustLine",
-  "description": "You are Jack, squire of Montrésor. Serve Lord Bart Sheen, take up his lance, and ride the lists. A LeonLink game.",
+  "description": "You are Jack, squire of Montrésor. Serve Lord Bart Sheen, take up his lance, and ride the lists. A LeonLink game in four chapters.",
   "start_url": "./",
   "scope": "./",
   "id": "./",

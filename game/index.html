@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
 <meta name="theme-color" content="#efe2c1" />
-<meta name="description" content="JoustLine — Chapter One: The First Lance. A mobile-first jousting duel. You are Jack, squire of Montrésor: serve Lord Bart Sheen, take up his lance, and ride the lists. A LeonLink game." />
+<meta name="description" content="JoustLine — Chapters One to Four. A mobile-first jousting duel. You are Jack, squire of Montrésor: serve Lord Bart Sheen, take up his lance, and ride the lists. A LeonLink game." />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>JoustLine — The First Lance &amp; The Ringer</title>
+<title>JoustLine — Chapters One to Four</title>
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/intro.css" />
 </head>
@@ -73,6 +73,7 @@
         <button class="btn primary" id="btn-play">The Lists at Amboise</button>
         <button class="btn" id="btn-retinue">Your retinue</button>
         <button class="btn" id="btn-armory">The armory</button>
+        <button class="btn ghost" id="btn-chapters">Chapters</button>
         <button class="btn ghost" id="btn-skip">Skip to Chapter Two</button>
         <button class="btn ghost" id="btn-help">How to ride</button>
         <button class="btn" id="btn-install" hidden>Install the game</button>
@@ -246,8 +247,8 @@
       <h2 class="champ-title" id="paris-title">The Ringer</h2>
       <p class="lede center" id="paris-text">A season of borrowed armour, half a wage, and four hired lances in the sand. Bart is on the road with a mule and a story about his leg; the Baron is at his ledger; and a sword that is not Jack’s is back in its sheath.</p>
       <div class="chapter-next">
-        <b id="paris-next">Chapter Three — The Field of the Cloth of Gold</b>
-        <span id="paris-next-text">Silk pavilions, an English duke, and the road to Paris. Summer, 1520.</span>
+        <b id="paris-next">Chapter Three — The Cloth of Gold</b>
+        <span id="paris-next-text">Silk pavilions, an English duke, and the road to Bart. Summer, 1520.</span>
       </div>
       <div class="stat-strip">
         <div><span id="paris-gold">0</span><small>purse</small></div>
@@ -255,9 +256,22 @@
         <div><span id="paris-runs">0</span><small>tilts</small></div>
       </div>
       <div class="stack">
-        <button class="btn primary" id="btn-paris-lists">Back to the ring</button>
-        <button class="btn" id="btn-paris-armory">The armory</button>
+        <button class="btn primary" id="btn-paris-next">To the Cloth of Gold &#8250;</button>
+        <button class="btn" id="btn-paris-lists">Back to the ring</button>
+        <button class="btn ghost" id="btn-paris-armory">The armory</button>
         <button class="btn ghost" id="btn-paris-title">The title page</button>
+      </div>
+    </section>
+
+    <section id="scr-chapters" class="screen">
+      <header class="screen-head">
+        <button class="back" id="btn-chapters-back" aria-label="Back">&#8249;</button>
+        <h2>Chapters</h2>
+      </header>
+      <p class="lede">From Montr&eacute;sor to the Italian wars. Each chapter opens when the last is won; a chapter you have not reached yet can be skipped to with a ready-made house.</p>
+      <div id="chapters-list" class="ladder"></div>
+      <div class="screen-foot">
+        <button class="btn primary" id="btn-chapters-done">Back</button>
       </div>
     </section>
 
