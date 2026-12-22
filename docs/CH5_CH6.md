@@ -91,8 +91,29 @@ pushes his weak claim. Epic battle, then the Final Joust."):
   an ending, not a dead end: the chapter counts as complete either way, and
   because each path is remembered under `ch6Seen` (`end:win`, `end:lose`,
   `end:yield`) a replayed tilt can show another ending.
-- The other endings in the Bible (Alt 1–3, Alt A/B and the joke endings) are not
-  built; this chapter ends on Ending 3, the main ending.
+- **The other endings** (STORY_BIBLE §8b–8c, PLOT "Endings") are built too.
+  The title page and the final end card have an **Endings** screen. The three
+  ways out of the Final Joust are listed there from the moment Chapter Six can
+  be entered. The five alternate endings and the three joke endings open once
+  one main ending (win, lose or yield) has been seen. Each one plays its own
+  closing scene (with the painted plates already in the book) and shows its own
+  end card; seeing it is saved under `endingsSeen`.
+
+  | # | Ending | Scene | Beat |
+  |---|---|---|---|
+  | Alt 1 | The Crown Nobody Wants | `alt1` | Squire wins while Bart feasts; the claim collapses; the five-year-old heir is crowned; Bart names the squire protector and goes back to the feast; the goblet is water and he drinks it anyway. |
+  | Alt 2 | The Curse Turns | `alt2` | The Baron is crowned, the herald reads the old charter (whoever takes the crown by force takes the family name and the curse), and paranoia ruins him; Bart and the squire ride out, Charles de Wierd waves, nobody waves back. |
+  | Alt 3 | The Ledger Joust | `alt3` | The squire speaks to the Baron and asks for an audit; the debts were paid years ago; "Squire: received."; "So I'm rich?" "No. Sober." "...That's a close one." |
+  | Alt A | Just There | `altA` | Battle won; the Baron counts wages; the five-year-old heir wanders in for his ball and is crowned on the spot; he knights the squire, who gives the smallest nod. |
+  | Alt B | The Crown Nobody Hears | `altB` | Bart hands the crown to the only man listening: Charles de Wierd. King Charles's first decree is a holiday in his own honour. Nobody comes. |
+  | Joke 1 | The Tourist | `jokeTourist` | "Selfie with the king?" Bart toasts the glowing slab and knights it; the squire confiscates it silently. |
+  | Joke 2 | The Inspector | `jokeInspector` | A man in a hard hat condemns Sampsonne for "zero fire exits"; Bart throws a farewell party; the eviction notice goes to the Baron. |
+  | Joke 3 | The Shorts | `jokeShorts` | Tancrede eats a small boy's shorts; the squire says nothing, Bart says "...Is that ale?"; roll credits. |
+
+  The squire speaks to the Baron only in Yield and Alt 3 (STORY_BIBLE §8 and
+  §8b), and the Yield ending stays the one where he reads the ledger at the
+  lists. In the joke endings the court still does not see the time travelers. No
+  ending states or shows the squire's place in the line to the throne.
 
 **Rules** (`CH6_RULES`): helm ×1.25, chest ×0.98, shield ×0.9, good band 0.15,
 perfect band ×0.8 and needs a clean aim, plates are guarded after 1 hit (2 for

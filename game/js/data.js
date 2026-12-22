@@ -1007,6 +1007,7 @@ export function emptySave() {
     ch5Seen: {},
     ch6Seen: {},
     finalPath: '',
+    endingsSeen: {},
     up: { lance: 0, armor: 0, horse: 0 },
     beaten: [],
     runs: 0,
@@ -1048,6 +1049,7 @@ export function loadSave() {
       ch5Seen: parsed.ch5Seen && typeof parsed.ch5Seen === 'object' ? parsed.ch5Seen : {},
       ch6Seen: parsed.ch6Seen && typeof parsed.ch6Seen === 'object' ? parsed.ch6Seen : {},
       finalPath: ['win', 'lose', 'yield'].includes(parsed.finalPath) ? parsed.finalPath : '',
+      endingsSeen: parsed.endingsSeen && typeof parsed.endingsSeen === 'object' ? parsed.endingsSeen : {},
       story: parsed.story && typeof parsed.story === 'object' ? parsed.story : {},
     };
   } catch {

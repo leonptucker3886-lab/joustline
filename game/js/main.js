@@ -11,6 +11,7 @@ import {
   CH4_FINALE,
   CH5_FINALE,
   CH6_ENDINGS,
+  ENDINGS,
   storyFor,
   storyKey,
 } from './story.js';
@@ -688,6 +689,9 @@ function finishChapter(n) {
   if (n === CHAPTERS.length) {
     const path = CH6_ENDINGS[save.finalPath] ? save.finalPath : 'win';
     save.ch6Seen = save.ch6Seen || {};
+    save.endingsSeen = save.endingsSeen || {};
+    save.endingsSeen[path] = true;
+    saveGame(save);
     const key = 'end:' + path;
     if (save.ch6Seen[key]) {
       card();
@@ -713,8 +717,10 @@ function finishChapter(n) {
   playScene(SCENES[cfg.scene], card);
 }
 
-function showEndCard(n) {
-  const card = n === CHAPTERS.length ? finalCard() : CHAPTER_ENDINGS[n].card;
+// `ending` is set when the card closes one of the other endings (alternate or
+// joke); without it the card belongs to chapter n.
+function showEndCard(n, ending) {
+  const card = ending ? ending.card : n === CHAPTERS.length ? finalCard() : CHAPTER_ENDINGS[n].card;
   $('paris-kicker').textContent = card.kicker;
   $('paris-title').textContent = card.title;
   $('paris-text').textContent = card.text;
@@ -725,7 +731,8 @@ function showEndCard(n) {
   $('paris-runs').textContent = save.runs;
   const nextBox = $('paris-next').parentElement;
   const next = $('btn-paris-next');
-  if (n < CHAPTERS.length) {
+  const last = !!ending || n === CHAPTERS.length;
+  if (!last) {
     nextBox.hidden = false;
     next.hidden = false;
     next.dataset.next = String(n + 1);
@@ -734,8 +741,65 @@ function showEndCard(n) {
     next.hidden = true;
     nextBox.hidden = true;
   }
-  $('btn-paris-lists').textContent = n === 2 ? 'Back to the ring' : 'Back to the lists';
+  $('btn-paris-endings').hidden = !last;
+  $('btn-paris-lists').textContent = ending ? 'Back to the lists' : n === 2 ? 'Back to the ring' : 'Back to the lists';
   show('scr-paris');
+}
+
+/* --------------------------------------------------------------- endings */
+
+// The Final Joust has three ways out: win, lose or yield. The alternate and
+// joke endings (STORY_BIBLE \u00a78b\u20138c) open on the Endings screen once one of
+// those main endings has been seen. Each one plays its scene and shows its own
+// end card; seeing it is remembered under endingsSeen.
+function endingSeen(id) {
+  return !!(save.endingsSeen && save.endingsSeen[id]);
+}
+
+function mainEndingSeen() {
+  return endingSeen('win') || endingSeen('lose') || endingSeen('yield');
+}
+
+function endingUnlocked(e) {
+  return e.kind === 'main' ? chapterUnlocked(save, CHAPTERS.length) : mainEndingSeen();
+}
+
+function playEnding(e) {
+  if (!SCENES[e.scene]) return;
+  playScene(SCENES[e.scene], () => {
+    save.endingsSeen = save.endingsSeen || {};
+    save.endingsSeen[e.id] = true;
+    saveGame(save);
+    showEndCard(CHAPTERS.length, e);
+  });
+}
+
+function renderEndings() {
+  const wrap = $('endings-list');
+  wrap.innerHTML = '';
+  ENDINGS.forEach((e) => {
+    const seen = endingSeen(e.id);
+    const open = endingUnlocked(e);
+    const mark = e.kind === 'main' ? '&#9819;' : e.kind === 'joke' ? '&#9788;' : '&#10022;';
+    const btn = document.createElement('button');
+    btn.className = 'rival-row' + (seen ? ' beaten' : '') + (open ? '' : ' locked');
+    btn.disabled = !open;
+    btn.dataset.ending = e.id;
+    btn.innerHTML = `
+      <span class="rank">${seen ? '&#10003;' : mark}</span>
+      <div class="body">
+        <div class="nm">${e.name}</div>
+        <div class="hs">${e.kicker} &middot; ${e.blurb}</div>
+      </div>
+      <div class="rw">${open ? (seen ? 'Again' : 'Watch') : '\u2014'}<small>${seen ? 'seen' : open ? 'open' : 'locked'}</small></div>`;
+    btn.addEventListener('click', () => {
+      if (!open) return;
+      unlock();
+      Sfx.ui();
+      playEnding(e);
+    });
+    wrap.appendChild(btn);
+  });
 }
 
 function renderChapters() {
@@ -1071,6 +1135,32 @@ $('btn-paris-armory').addEventListener('click', () => {
 });
 
 $('btn-paris-title').addEventListener('click', () => {
+  Sfx.ui();
+  updateTitle();
+  show('scr-title');
+});
+
+$('btn-paris-endings').addEventListener('click', () => {
+  unlock();
+  Sfx.ui();
+  renderEndings();
+  show('scr-endings');
+});
+
+$('btn-endings').addEventListener('click', () => {
+  unlock();
+  Sfx.ui();
+  renderEndings();
+  show('scr-endings');
+});
+
+$('btn-endings-back').addEventListener('click', () => {
+  Sfx.ui();
+  updateTitle();
+  show('scr-title');
+});
+
+$('btn-endings-done').addEventListener('click', () => {
   Sfx.ui();
   updateTitle();
   show('scr-title');

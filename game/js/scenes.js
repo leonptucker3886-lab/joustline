@@ -560,6 +560,193 @@ export const SCENES = {
       },
     ],
   },
+
+  // The other endings (docs/STORY_BIBLE.md \u00a78b\u20138c). They reuse the painted
+  // plates already in the book: the throne room, the ledger, the herald, the
+  // road out of Sampsonne.
+  alt1: {
+    id: 'alt1',
+    shots: [
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        sfx: 'crowdSwell',
+        cap: 'The last pass of the last tilt. The squire puts the Baron\u2019s champion in the sand, and the claim goes into the sand with him. At the high table above the lists, Lord Bart Sheen has not looked up from his plate.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        cap: 'The crown is found on the chair where Bart left it. He hands it to the five-year-old heir, the only royal in the room with clean hands, and names the squire protector of the realm. The boy is already bored.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        cap: 'The feast starts again before the dust has settled. The squire fills a goblet from the jug \u2014 water, not wine \u2014 and hands it to his knight. Bart drinks it anyway, and calls for a song.',
+      },
+    ],
+  },
+
+  alt2: {
+    id: 'alt2',
+    shots: [
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        sfx: 'crowdMurmur',
+        cap: 'The Baron\u2019s champion wins the last pass. The Baron of Vaudrecourt is crowned at Sampsonne before the dust has settled. It is the first time anyone has seen him smile, and the smile does not last.',
+      },
+      {
+        img: 'herald.jpg',
+        d: 5.8,
+        cap: 'The herald reads the old charter in a voice that carries: whoever takes the crown by force takes the family name with it, and the curse that goes with the name. The Baron asks who is talking. Then he asks who is listening. Then he stops asking and starts watching the doors.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        cap: 'By evening he has locked himself in the royal chamber and is counting the guards twice. Bart and the squire ride out through the gate, past Charles de Wierd, who waves. Nobody waves back.',
+      },
+    ],
+  },
+
+  alt3: {
+    id: 'alt3',
+    shots: [
+      {
+        img: 'ledger.jpg',
+        d: 5.2,
+        cap: 'Before the last tilt, the squire rides to the Baron\u2019s stand and speaks. It is the first time he has spoken to anyone but his knight. \u201cThe Baron keeps a ledger. I ask for an audit.\u201d',
+      },
+      {
+        img: 'ledger.jpg',
+        d: 5.8,
+        cap: 'He reads it out, line by line. Lord Bart Sheen\u2019s debts: paid, years ago. Beside them, in a neat hand: \u201cSquire: received.\u201d The nobles turn. The champions ask about back pay. The steward goes pale and looks at the gate.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        who: 'Bart',
+        cap: '\u201cSo I\u2019m rich?\u201d says Bart, reading over the squire\u2019s shoulder. \u201cNo. Sober.\u201d \u201c\u2026That\u2019s a close one.\u201d',
+      },
+    ],
+  },
+
+  altA: {
+    id: 'altA',
+    shots: [
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        cap: 'The battle is won and the lists are quiet. The Baron has gone off to count the wages he owes his champions, which will take him a while. The throne room at Sampsonne is empty except for the dust and Lord Bart Sheen, who is not sitting on the throne because he is looking for a cushion.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.4,
+        cap: 'The door opens. The five-year-old heir is looking for his ball. It has rolled behind the throne. He is the only royal in the room, so the crown goes on the nearest head, and the nearest head is his.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        cap: 'The boy-king knights the squire on the spot. The sword is too long for him, so Bart holds it too. The squire gives the smallest nod \u2014 the first crack in his calm all game \u2014 and Bart cheers loudest.',
+      },
+    ],
+  },
+
+  altB: {
+    id: 'altB',
+    shots: [
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        cap: 'Bart sits under the crown at Sampsonne and tries to hand it to the Baron. The Baron is shouting \u201cGive me the crown!\u201d at the top of his voice and does not hear a word. Bart tries again. Nothing.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.4,
+        who: 'Charles de Wierd',
+        cap: 'Charles de Wierd is the only man in the hall who is listening. Bart turns round, sees a friendly face for the first time in years, and hands him the crown by accident. \u201cYou called?\u201d says Charles.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        cap: 'King Charles\u2019s first decree is a holiday in his own honour. Nobody comes. Bart and the squire ride out through the gate while the Baron is still shouting. Behind them, Charles waves at the horses.',
+      },
+    ],
+  },
+
+  jokeTourist: {
+    id: 'jokeTourist',
+    shots: [
+      {
+        img: 'ch6-paris.jpg',
+        d: 5.2,
+        sfx: 'crowdMurmur',
+        cap: 'A man in outlandish short clothes steps out of the crowd at Sampsonne \u2014 the same Tourist who was in the front row at the Cloth of Gold and at Paris \u2014 holding a glowing slab. \u201cSelfie with the king?\u201d he asks, and turns the slab round to show Bart\u2019s face in it.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.2,
+        cap: 'Bart thinks it is a magic mirror. He toasts it. He knights it, tapping it once on each shoulder. The Tourist looks at the squire for help. Nobody looks at the Tourist.',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.4,
+        sfx: 'harp',
+        cap: 'The squire takes the slab, calmly, and puts it in the saddlebag. The Tourist is left holding the apple he brought.',
+      },
+    ],
+  },
+
+  jokeInspector: {
+    id: 'jokeInspector',
+    shots: [
+      {
+        img: 'ch5-court.jpg',
+        d: 5.2,
+        cap: 'A man in a hard hat walks into the throne room at Sampsonne holding a clipboard. The court has never seen him. The man condemns the castle on the spot: \u201cZero fire exits.\u201d',
+      },
+      {
+        img: 'ch5-chest.jpg',
+        d: 5.4,
+        sfx: 'crowdSwell',
+        cap: 'Bart is sorry to see the castle go. That night he throws a farewell party in the courtyard, with a band, three courses, and a toast to the building.',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.4,
+        sfx: 'harp',
+        cap: 'In the morning the notice is nailed to the gate with the Baron\u2019s name on it. The Baron reads it twice and looks for someone to shout at. The man in the hard hat is already on the road.',
+      },
+    ],
+  },
+
+  jokeShorts: {
+    id: 'jokeShorts',
+    shots: [
+      {
+        img: 'ch6-road.jpg',
+        d: 5.0,
+        cap: 'A time traveller in a plain coat stops the squire by the stable at Sampsonne. \u201cHistory remembers you for one thing,\u201d he says. He does not get to finish.',
+      },
+      {
+        img: 'fall-hay.jpg',
+        d: 5.4,
+        sfx: 'thump',
+        cap: 'Cut to Tancrede the horse, who has found a small boy with a great deal of hair and has taken a firm hold on his shorts. \u00ab Monsieur ! Le cheval ! Il a mang\u00e9 mon short ! \u00bb \u201cSir! The horse! He ate my shorts!\u201d',
+      },
+      {
+        img: 'ch6-road.jpg',
+        d: 5.6,
+        sfx: 'harp',
+        who: 'Bart',
+        cap: 'Bart looks at the boy, then at the horse, then at the goblet in his hand. \u201c\u2026Is that ale?\u201d Roll credits.',
+      },
+    ],
+  },
 };
 
 /* --------------------------------------------------------------- plates */

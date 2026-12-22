@@ -765,6 +765,168 @@ export const CH6_ENDINGS = {
 /** The plain final card, for any caller that does not know the path yet. */
 export const CH6_FINALE = CH6_ENDINGS.win;
 
+// The other endings (STORY_BIBLE \u00a78b\u20138c, PLOT "Endings"). The Final Joust
+// has three ways out: win, lose or yield. Once one of those has been seen, the
+// five alternate endings and the three joke endings open on the Endings screen.
+// Each one has its own closing scene and its own end card.
+export const ENDINGS = [
+  {
+    id: 'win',
+    kind: 'main',
+    name: 'Win \u2014 Unhorsed, Unbound',
+    kicker: 'Ending 3 \u00b7 The Final Joust',
+    blurb: 'Unhorse Lord Bart Sheen in the last tilt. Bart is free.',
+    scene: 'finalWin',
+    card: CH6_ENDINGS.win,
+  },
+  {
+    id: 'lose',
+    kind: 'main',
+    name: 'Lose \u2014 Switching Sides',
+    kicker: 'Ending 3 \u00b7 The Final Joust',
+    blurb: 'Fall to Bart in the last tilt. He sees how hard you fought.',
+    scene: 'finalLose',
+    card: CH6_ENDINGS.lose,
+  },
+  {
+    id: 'yield',
+    kind: 'main',
+    name: 'Yield \u2014 Squire: Received',
+    kicker: 'Ending 3 \u00b7 The Final Joust',
+    blurb: 'Halt the last tilt and read the ledger aloud.',
+    scene: 'finalYield',
+    card: CH6_ENDINGS.yield,
+  },
+  {
+    id: 'alt1',
+    kind: 'alt',
+    name: 'Alt 1 \u2014 The Crown Nobody Wants',
+    kicker: 'An Alternate Ending',
+    blurb: 'Bart feasts while the claim collapses. The crown goes to the heir; the goblet holds water.',
+    scene: 'alt1',
+    card: {
+      kicker: 'An Alternate Ending',
+      title: 'The Crown Nobody Wants',
+      text:
+        'The claim collapses while Bart is still at the table. The throne goes to the five-year-old heir, the squire is named protector, and the knight goes back to his feast. The goblet is water. He drinks it anyway.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'alt2',
+    kind: 'alt',
+    name: 'Alt 2 \u2014 The Curse Turns',
+    kicker: 'An Alternate Ending',
+    blurb: 'The Baron takes the crown by force, and the old charter takes him.',
+    scene: 'alt2',
+    card: {
+      kicker: 'An Alternate Ending',
+      title: 'The Curse Turns',
+      text:
+        'The Baron seizes the crown and the old charter seizes him back: the family name, and the curse that comes with it. Paranoia does the rest. Bart and the squire ride out; Charles de Wierd waves; nobody waves back.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'alt3',
+    kind: 'alt',
+    name: 'Alt 3 \u2014 The Ledger Joust',
+    kicker: 'An Alternate Ending',
+    blurb: 'The squire speaks to the Baron and asks for an audit.',
+    scene: 'alt3',
+    card: {
+      kicker: 'An Alternate Ending',
+      title: 'The Ledger Joust',
+      text:
+        'The ledger is read aloud, and the debts were paid years ago. The nobles turn, the champions ask about their back pay, and the Baron\u2019s claim is audited out of existence. \u201cSo I\u2019m rich?\u201d \u201cNo. Sober.\u201d \u201c\u2026That\u2019s a close one.\u201d',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'altA',
+    kind: 'alt',
+    name: 'Alt A \u2014 Just There',
+    kicker: 'An Alternate Ending',
+    blurb: 'The battle is won, and the only royal in the room is five.',
+    scene: 'altA',
+    card: {
+      kicker: 'An Alternate Ending',
+      title: 'Just There',
+      text:
+        'The battle is won, the Baron is counting wages, and the only royal in the room is five years old and looking for his ball. He is crowned on the spot, and knights the squire before anyone can stop him. The smallest nod in the game.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'altB',
+    kind: 'alt',
+    name: 'Alt B \u2014 The Crown Nobody Hears',
+    kicker: 'An Alternate Ending',
+    blurb: 'Bart gives the crown to the only man who was listening.',
+    scene: 'altB',
+    card: {
+      kicker: 'An Alternate Ending',
+      title: 'The Crown Nobody Hears',
+      text:
+        'Bart tries to give the crown to a cousin who never hears, and gives it to the only man who was listening. King Charles\u2019s first decree is a holiday in his own honour. Nobody comes.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'jokeTourist',
+    kind: 'joke',
+    name: 'The Tourist',
+    kicker: 'A Joke Ending',
+    blurb: '\u201cSelfie with the king?\u201d',
+    scene: 'jokeTourist',
+    card: {
+      kicker: 'A Joke Ending',
+      title: 'The Tourist',
+      text:
+        'A visitor from the future asks for a selfie with the king. Bart toasts the magic mirror and knights it. The squire calmly confiscates it, and the Tourist is left holding his apple.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'jokeInspector',
+    kind: 'joke',
+    name: 'The Inspector',
+    kicker: 'A Joke Ending',
+    blurb: '\u201cZero fire exits.\u201d',
+    scene: 'jokeInspector',
+    card: {
+      kicker: 'A Joke Ending',
+      title: 'The Inspector',
+      text:
+        'A man in a hard hat condemns Ch\u00e2teau de Sampsonne for having zero fire exits. Bart throws a farewell party in the courtyard. The eviction notice goes to the Baron.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+  {
+    id: 'jokeShorts',
+    kind: 'joke',
+    name: 'The Shorts',
+    kicker: 'A Joke Ending',
+    blurb: 'History remembers the squire for one thing.',
+    scene: 'jokeShorts',
+    card: {
+      kicker: 'A Joke Ending',
+      title: 'The Shorts',
+      text:
+        '“History remembers you for one thing.” Cut to Tancrede the horse, who has eaten a small boy\u2019s shorts. « Monsieur ! Le cheval ! Il a mangé mon short ! » \u201c\u2026Is that ale?\u201d Roll credits.',
+      nextTitle: '',
+      nextText: '',
+    },
+  },
+];
+
 // Look up a rival's story in its own chapter only: Chapter One and Chapter Three
 // both have a Charles Brandon, and they are not the same meeting.
 const STORY_BOOKS = { 1: STORY, 2: STORY2, 3: STORY3, 4: STORY4, 5: STORY5, 6: STORY6 };
