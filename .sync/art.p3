@@ -96,7 +96,7 @@ export function drawKnight(ctx, o) {
     // joint
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.arc(hipX, legY, wide * 0.92, 0, TAU);
+    ctx.arc(hipX, legY, wide * 0.62, 0, TAU);
     ctx.fill();
   };
   drawLeg(-38, gait + 2.4, 5.6, C.horseDark);

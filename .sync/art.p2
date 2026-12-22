@@ -291,4 +291,3 @@ function drawCharge(ctx, id, color) {
  * Draw a mounted jouster in loose watercolor and brown ink.
  * Local units: ground at y=0, up is negative, facing +x, art height ~162.
  */
-
