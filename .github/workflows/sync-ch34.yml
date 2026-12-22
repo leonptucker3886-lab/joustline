@@ -35,20 +35,20 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors "$base/assets/scenes/ch4-road.jpg" -o "game/assets/scenes/ch4-road.jpg"
           curl -fsSL --retry 5 --retry-all-errors "$base/assets/scenes/ch4-sword.jpg" -o "game/assets/scenes/ch4-sword.jpg"
           cat > /tmp/sums.txt <<'SUMS'
-20dd98152b74227bb5536edced773563fc8d6b838a68ca2cdab16602cdebd65a  game/index.html
-19337076b430eb4f54033c01e84bd866302f5a02f616d43f10f5ad8a3e6527ba  game/manifest.webmanifest
-57d6eb9540166df268dad163cb356992ba7cf9dda4edd227da5a6278a86e2677  game/sw.js
-1f7916c72e808948a7c12ff91f303713349cf4fb700f8192e1afb40f1eb7ba3e  game/js/main.js
-5f6161beec1efe8cee13c5caff590fb8cda9d691bc7659ddf6ec14ef65834304  game/js/data.js
-6deb3d5a39ee0726701efbd87c6fbded0e26cb71287e2182eefceb128aa96959  game/js/story.js
-d45ab0da9a625b688971f1303a05dd810961f5efe0ce049310a4c4d00786b186  game/js/scenes.js
-bf2d5fa7a2410a008a9af6925baeace79123281d09a0601f99a3b3ba3dfe6ce7  game/assets/scenes/ch3-duke.jpg
-6d85d19a1effaaf4afaa4a61077774b9fb4bdfbaa39a6c907df8552fc3f99f0a  game/assets/scenes/ch3-field.jpg
-cd6ac5b65fd66e0f1560cf14775fabea7ec6b9a29ae1ef8c3af8ab93202b82af  game/assets/scenes/ch3-road.jpg
-4afe79dd47b072a134af17d7b9e3906980da4318c126346c0669e79aa0cf0e78  game/assets/scenes/ch4-charles.jpg
-d3da637494b6f54120a21b5f4a5f3d8fc71b482c72d3ecda3a729fd9cf20e862  game/assets/scenes/ch4-pavia.jpg
-09d38a9f688cc8547e8074aa1f78d3930ee661222e4a786a82646bb8d8861d10  game/assets/scenes/ch4-road.jpg
-6350a4d269d29ce89983f30cb33746917b4ae532114f35efdd40697a3dbaf0ae  game/assets/scenes/ch4-sword.jpg
+          20dd98152b74227bb5536edced773563fc8d6b838a68ca2cdab16602cdebd65a  game/index.html
+          19337076b430eb4f54033c01e84bd866302f5a02f616d43f10f5ad8a3e6527ba  game/manifest.webmanifest
+          57d6eb9540166df268dad163cb356992ba7cf9dda4edd227da5a6278a86e2677  game/sw.js
+          1f7916c72e808948a7c12ff91f303713349cf4fb700f8192e1afb40f1eb7ba3e  game/js/main.js
+          5f6161beec1efe8cee13c5caff590fb8cda9d691bc7659ddf6ec14ef65834304  game/js/data.js
+          6deb3d5a39ee0726701efbd87c6fbded0e26cb71287e2182eefceb128aa96959  game/js/story.js
+          d45ab0da9a625b688971f1303a05dd810961f5efe0ce049310a4c4d00786b186  game/js/scenes.js
+          bf2d5fa7a2410a008a9af6925baeace79123281d09a0601f99a3b3ba3dfe6ce7  game/assets/scenes/ch3-duke.jpg
+          6d85d19a1effaaf4afaa4a61077774b9fb4bdfbaa39a6c907df8552fc3f99f0a  game/assets/scenes/ch3-field.jpg
+          cd6ac5b65fd66e0f1560cf14775fabea7ec6b9a29ae1ef8c3af8ab93202b82af  game/assets/scenes/ch3-road.jpg
+          4afe79dd47b072a134af17d7b9e3906980da4318c126346c0669e79aa0cf0e78  game/assets/scenes/ch4-charles.jpg
+          d3da637494b6f54120a21b5f4a5f3d8fc71b482c72d3ecda3a729fd9cf20e862  game/assets/scenes/ch4-pavia.jpg
+          09d38a9f688cc8547e8074aa1f78d3930ee661222e4a786a82646bb8d8861d10  game/assets/scenes/ch4-road.jpg
+          6350a4d269d29ce89983f30cb33746917b4ae532114f35efdd40697a3dbaf0ae  game/assets/scenes/ch4-sword.jpg
           SUMS
           sha256sum -c /tmp/sums.txt
       - name: Commit and clean up
