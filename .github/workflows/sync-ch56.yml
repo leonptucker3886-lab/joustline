@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.sync/go'
+      - '.sync/go2'
 permissions:
   contents: write
 jobs:
@@ -14,40 +15,49 @@ jobs:
           fetch-depth: 0
       - name: Fetch the Chapters 5 and 6 files from the live site and check hashes
         run: |
-          set -e
+          set -u
           B="https://joustline-hccdty.freebuff.site"
           rm -rf /tmp/incoming && mkdir -p /tmp/incoming
-          fetch() {
-            path="$1"; hash="$2"
-            for i in 1 2 3 4 5 6; do
-              curl -sL --max-time 60 "$B/$path?cb=$RANDOM$i" -o "/tmp/incoming/file.tmp" || true
-              got=$(sha256sum "/tmp/incoming/file.tmp" | cut -d' ' -f1)
+          : > /tmp/report.txt
+          FILES="game/js/data.js:71abe3acb95d66f46b3a310913df2c1e7da1a9cefd4e4caa5bb09ed056f8ce88
+          game/js/main.js:17497b10392f43073367d69528066e3b7d792bb8271b73cdbd16a773a09c6018
+          game/js/scenes.js:978b4a549e6bb7bb56b55063a5f21835e629aafae66e17436e20acc11762ca49
+          game/js/story.js:32f70f16fd6ab0181520b2902463dc3919348027c4670a36d7aac6e335ab2835
+          game/index.html:8b5a2d5dda35f5b870e6a14c2ca5af8ec2bc2bcb721e9bdd85b58e70eaaf6fc3
+          game/manifest.webmanifest:56dd5475e52e385c7bfef2fc88b5d15c90bbd7828c6da6f80748652cafe53156
+          game/sw.js:ea79923ab7d3e15d209b6edc81f299c776064a46c0576973c9d0eccd3ef33dbe
+          game/assets/scenes/ch5-fontaine.jpg:31924525a73681cfa8a439244e0ed5ca407712f71bb70429c7e7c57bdceb1622
+          game/assets/scenes/ch5-court.jpg:e12bec5296cdcfd87c42eddca4f4041b80de9761ac8c215d0097b6a6f84842f1
+          game/assets/scenes/ch5-chest.jpg:fd4ede310489e9c5e6f12ac90f5bb893a366cefc767f50df3bcea2b8339a376c
+          game/assets/scenes/ch5-road.jpg:f5ce78b08ce2f064367f71043ce64c8c83895802ece417143d9f842f1de5efec
+          game/assets/scenes/ch6-paris.jpg:7141d2483d894b76624c4a684680dbd0b660ee95f8b22d1ea20daa3e470b2158
+          game/assets/scenes/ch6-battle.jpg:a1d50daaaf15bdb7fea3f3366f14d9898475a3b209bcb99bca8ce5e7be3235f8
+          game/assets/scenes/ch6-final.jpg:16c724c861eb5d364789c7c7b8f72686a51baa28b63b43141eed3223d457b335
+          game/assets/scenes/ch6-road.jpg:4a2294c7d51779927fcd7a6a5e2e3c1898c7f3d979101dcfe3e79216a369cb49"
+          for entry in $FILES; do
+            path="${entry%%:*}"
+            hash="${entry##*:}"
+            ok=0
+            code="none"
+            got="none"
+            for i in 1 2 3 4 5 6 7 8; do
+              code=$(curl -sL --max-time 60 -o "/tmp/incoming/file.tmp" -w '%{http_code}' "$B/$path?cb=$RANDOM$i" || echo ERR)
+              got=$(sha256sum "/tmp/incoming/file.tmp" 2>/dev/null | cut -d' ' -f1)
               if [ "$got" = "$hash" ]; then
                 mkdir -p "/tmp/incoming/$(dirname "$path")"
                 mv "/tmp/incoming/file.tmp" "/tmp/incoming/$path"
-                echo "ok $path"
-                return 0
+                ok=1
+                break
               fi
-              sleep 3
+              sleep 4
             done
-            echo "hash mismatch for $path: got $got want $hash"
-            return 1
-          }
-          fetch game/js/data.js 71abe3acb95d66f46b3a310913df2c1e7da1a9cefd4e4caa5bb09ed056f8ce88
-          fetch game/js/main.js 17497b10392f43073367d69528066e3b7d792bb8271b73cdbd16a773a09c6018
-          fetch game/js/scenes.js 978b4a549e6bb7bb56b55063a5f21835e629aafae66e17436e20acc11762ca49
-          fetch game/js/story.js 32f70f16fd6ab0181520b2902463dc3919348027c4670a36d7aac6e335ab2835
-          fetch game/index.html 8b5a2d5dda35f5b870e6a14c2ca5af8ec2bc2bcb721e9bdd85b58e70eaaf6fc3
-          fetch game/manifest.webmanifest 56dd5475e52e385c7bfef2fc88b5d15c90bbd7828c6da6f80748652cafe53156
-          fetch game/sw.js ea79923ab7d3e15d209b6edc81f299c776064a46c0576973c9d0eccd3ef33dbe
-          fetch game/assets/scenes/ch5-fontaine.jpg 31924525a73681cfa8a439244e0ed5ca407712f71bb70429c7e7c57bdceb1622
-          fetch game/assets/scenes/ch5-court.jpg e12bec5296cdcfd87c42eddca4f4041b80de9761ac8c215d0097b6a6f84842f1
-          fetch game/assets/scenes/ch5-chest.jpg fd4ede310489e9c5e6f12ac90f5bb893a366cefc767f50df3bcea2b8339a376c
-          fetch game/assets/scenes/ch5-road.jpg f5ce78b08ce2f064367f71043ce64c8c83895802ece417143d9f842f1de5efec
-          fetch game/assets/scenes/ch6-paris.jpg 7141d2483d894b76624c4a684680dbd0b660ee95f8b22d1ea20daa3e470b2158
-          fetch game/assets/scenes/ch6-battle.jpg a1d50daaaf15bdb7fea3f3366f14d9898475a3b209bcb99bca8ce5e7be3235f8
-          fetch game/assets/scenes/ch6-final.jpg 16c724c861eb5d364789c7c7b8f72686a51baa28b63b43141eed3223d457b335
-          fetch game/assets/scenes/ch6-road.jpg 4a2294c7d51779927fcd7a6a5e2e3c1898c7f3d979101dcfe3e79216a369cb49
+            if [ "$ok" = 1 ]; then
+              echo "ok $path" >> /tmp/report.txt
+            else
+              echo "FAIL $path http=$code got=$got want=$hash size=$(wc -c < /tmp/incoming/file.tmp 2>/dev/null)" >> /tmp/report.txt
+            fi
+          done
+          cat /tmp/report.txt
       - name: Commit the files and remove this workflow
         run: |
           set -e
@@ -58,7 +68,12 @@ jobs:
           git config user.name "Leon Tucker"
           git config user.email "leonptucker3886@gmail.com"
           git add -A game
-          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -q -m "Add the Chapters 5 and 6 game files and plates from the live site (15 files)"; fi
-          git rm -q .github/workflows/sync-ch56.yml .sync/go
+          if git diff --cached --quiet; then echo "nothing to commit"; else git commit -q -m "Add the Chapters 5 and 6 game files and plates from the live site"; fi
+          if grep -q '^FAIL' /tmp/report.txt; then
+            cp /tmp/report.txt sync-report.txt
+            git add sync-report.txt
+            git commit -q -m "Record the sync report"
+          fi
+          git rm -q .github/workflows/sync-ch56.yml .sync/go .sync/go2
           git commit -q -m "Remove the one-use sync workflow"
           git push origin HEAD:main
