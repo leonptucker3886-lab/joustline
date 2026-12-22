@@ -2,7 +2,7 @@ name: sync-ch56
 on:
   push:
     paths:
-      - '.sync/go3'
+      - '.sync/go4'
 permissions:
   contents: write
 jobs:
@@ -74,6 +74,8 @@ jobs:
             git add sync-report.txt
             git commit -q -m "Record the sync report"
           fi
-          git rm -q .github/workflows/sync-ch56.yml .sync/go2 .sync/go3 sync-report.txt
+          for p in .github/workflows/sync-ch56.yml .sync/go2 .sync/go3 .sync/go4 sync-report.txt; do
+            if git ls-files --error-unmatch "$p" > /dev/null 2>&1; then git rm -q "$p"; fi
+          done
           git commit -q -m "Remove the one-use sync workflow"
           git push origin HEAD:main
