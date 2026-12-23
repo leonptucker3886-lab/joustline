@@ -1,0 +1,27 @@
+name: Sync JoustLine v0.10
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sync-joustline-v010.yml"]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        run: |
+          set -euo pipefail
+          curl -fsSL https://joustline-hccdty-preview.freebuff.site/joustline-v010.tar.gz -o /tmp/joustline-v010.tar.gz
+          tar -xzf /tmp/joustline-v010.tar.gz -C .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm --ignore-unmatch .github/workflows/sync-joustline-v010.yml
+          git add CHANGELOG.md README.md docs game package.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Longer progression, training yard, rival combat styles, painted cutscenes"
+          git push
