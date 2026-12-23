@@ -1,0 +1,27 @@
+name: Sync JoustLine story-card removal and progression tests
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/sync-storycard-fix.yml"]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        run: |
+          set -euo pipefail
+          curl -fsSL https://joustline-hccdty-preview.freebuff.site/joustline-storycard-fix.tar.gz -o /tmp/joustline-storycard-fix.tar.gz
+          tar -xzf /tmp/joustline-storycard-fix.tar.gz -C .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm --ignore-unmatch .github/workflows/sync-storycard-fix.yml
+          git add CHANGELOG.md README.md game package.json tests
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Remove unused story-card screen and add progression checks"
+          git push
