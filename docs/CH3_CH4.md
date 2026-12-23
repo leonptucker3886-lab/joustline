@@ -86,8 +86,8 @@ Bourbon), aim clock 1.6 s, strike clock 1.15 s.
   chapter opens when the one before it is won or when you have already reached
   it. A locked chapter can be skipped to: this starts a fresh house with a
   randomised loadout at the gear level a player who had ridden that far would
-  plausibly own (Chapter Two: level 1; Chapter Three: level 3; Chapter Four:
-  level 4).
+  plausibly own (Chapter Two: level 2; Chapter Three: level 4; Chapter Four:
+  level 5, out of 10).
 - Saves keep Chapter One and Two fields unchanged (`beaten`, `beaten2`,
   `ch2Seen`). New fields: `beaten3`, `beaten4`, `ch3Seen`, `ch4Seen`,
   `maxChapter`. Old saves load with their progress intact and unlock Chapter

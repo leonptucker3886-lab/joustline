@@ -129,8 +129,8 @@ Jarnac), aim clock 1.58 s, strike clock 1.12 s.
   chapter opens when the one before it is won or when you have already reached
   it. A locked chapter can be skipped to: this starts a fresh house with a
   randomised loadout at the gear level a player who had ridden that far would
-  plausibly own (Chapter Two: level 1; Chapter Three: level 3; Chapter Four:
-  level 4; Chapters Five and Six: level 5).
+  plausibly own (Chapter Two: level 2; Chapter Three: level 4; Chapter Four:
+  level 5; Chapter Five: level 7; Chapter Six: level 8, out of 10).
 - Saves keep the earlier fields unchanged. New fields: `beaten5`, `beaten6`,
   `ch5Seen`, `ch6Seen`, `finalPath` (`'win'`, `'lose'` or `'yield'`). Old saves
   load with their progress intact and unlock Chapter Five as soon as Chapter

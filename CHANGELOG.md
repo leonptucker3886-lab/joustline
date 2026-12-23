@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.10.0 (2026-12-23)
+- **Progression lasts to the end.** Upgrades now have 10 smaller levels instead of 5 large ones. Each level costs more than the last (total 20,550 for the full armory), and the Chapter One–Six purses total 21,870. A player who spends everything is not maxed after Chapter Two and reaches the last upgrades around the end of Chapter Six. Skip-to-chapter gear levels are now Chapter Two: 2, Chapter Three: 4, Chapter Four: 5, Chapter Five: 7, Chapter Six: 8.
+- **Training yard.** New Training Yard screen (from the title page and the ladder), with a painted watercolor intro. **Practice tilt** lets you ride against The Pell for free, with no purse, Glow or rival progress at stake. **The drill** is a short three-tap timing exercise available once per chapter; each success adds +1 permanent training (up to 6), which gives a small boost to lance, harness and perfect timing.
+- **Different combat.** Rivals now fight in five visible styles: Balanced, Shield Wall, Heavy Lance, Quick Blade and Counter. Brutes telegraph a heavy pass every third tilt, fencers shorten the strike window, readers guard a favourite plate after one hit, guards absorb more on the shield, and a perfect hit now **breaks a guard** and resets the read. The first pass names the rival's style.
+- **Painted cutscenes between jousts.** Rival introductions, the prologue, the Chapter One finale and the short aftermath after every normal tilt now play as auto-advancing painted cutscenes instead of click-through text cards. The result card keeps only the numbers and buttons; the story beat is painted.
+- **Watercolor and hand-painted art.** New hand-painted watercolor plates `training-yard.jpg` and `practice-pell.jpg`; the arena bake adds loose pigment blooms and dry-brush strokes over the existing paper-tooth grain.
+- Saves: new `training`, `trained` and `trainingSeen` fields; earlier saves load unchanged. Service worker bumped to `joustline-v18`; package version 0.10.0.
+- Tests: `npm test` still passes (9 ladder checks + 221 ending checks).
+
 ## v0.9.0 (2026-12-22)
 - The game is finished: every ending in the canon is playable. The three ways out of the Final Joust (Win, Lose, Yield) are joined by the five alternate endings and the three joke endings from STORY_BIBLE §8b–8c and PLOT "Endings":
   - **Alt 1 — The Crown Nobody Wants:** the squire wins while Bart feasts; the claim collapses; the five-year-old heir is crowned; Bart names the squire protector, goes back to the feast, and drinks the water anyway.

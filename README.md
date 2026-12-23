@@ -32,6 +32,10 @@ npm run simulate:ch56 # Chapters Five and Six tilt win rates
 
 **The tilt.** Three timed taps a pass. Gallop (gold band on the needle), aim (helm ×2.0, chest ×1.1, shield ×0.45 — breaking a shield strips their guard), strike (perfect ×1.75). Plates absorb hits until they shatter; riders land their blows at the same time; a rider at zero stamina is unhorsed.
 
+**Progression.** Each of the three upgrades (Lance, Harness, Destrier) has 10 smaller levels, so the armory lasts through Chapter Six instead of maxing out after Chapter Two. The full spread costs 20,550 and the six chapter purses total 21,870. Training Yard (title page and ladder) adds a free **Practice tilt** against The Pell and a once-per-chapter **drill** that gives +1 permanent training (up to 6).
+
+**Rival combat styles.** Every rival rides as Balanced, Shield Wall, Heavy Lance, Quick Blade or Counter. Brutes telegraph a heavy pass every third tilt, fencers shorten the strike window, readers guard a favourite plate after one hit, guards absorb more on the shield, and a perfect strike now breaks a guard and resets the read. The first pass names the style.
+
 **Chapter Two rules.** The ring is not the Amboise ladder again: the helm is worth ×1.35 instead of ×2.0 and the shield ×0.8, the perfect band is a fifth narrower and needs a clean aim, the aim and strike clocks are shorter — and each rival guards the plate you keep hitting, so no single line carries a tilt. Rivals ride to a style (shield, helm, chest, or reading your last line), announced before the first pass.
 
 **Chapters Three and Four rules.** The Cloth of Gold and Pavia keep the ring's guard-and-read rules and push the tune a little further: the helm is worth ×1.3 in Chapter Three and ×1.25 in Chapter Four (shield ×0.9), the good band is a touch narrower (0.16), the perfect band stays narrower and needs a clean aim, and the clocks are slightly shorter (aim 1.6 s; strike 1.2 s in Chapter Three, 1.15 s in Chapter Four). A rival guards a plate after 1 or 2 hits on it, so no single line carries a tilt.
