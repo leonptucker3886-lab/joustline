@@ -24,6 +24,7 @@ npm run simulate:ch56 # Chapters Five and Six tilt win rates
 - `tests/ch34-sim.mjs` — the same for the Chapter Three and Four lists.
 - `tests/ch56-sim.mjs` — the same for the Chapter Five and Six lists.
 - `tests/endings.test.mjs` — checks all eleven endings (scenes, plates, cards, canon guards, save).
+- `tests/progression.test.mjs` — checks the ten-level upgrades and purse pacing, the Training Yard (The Pell, drills, save clamping), and the five rival combat styles in data and in `Match` (timing, heavy pass, guard break, guard absorb, Counter read).
 - `docs/CH3_CH4.md` — how Chapters Three and Four adapt the canon.
 - `docs/CH5_CH6.md` — how Chapters Five and Six finish the canon.
 

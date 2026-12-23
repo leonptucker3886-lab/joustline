@@ -5,8 +5,9 @@
   "description": "Joustline - mobile-first comedic jousting game (Chapters One to Six: Amboise, the Paris ring, the Cloth of Gold, Pavia, Fontainebleau and 1559, with all eleven endings)",
   "scripts": {
     "start": "node game/tools/serve.mjs 3000",
-    "test": "node tests/ladder.test.js && node tests/endings.test.mjs",
+    "test": "node tests/ladder.test.js && node tests/endings.test.mjs && node tests/progression.test.mjs",
     "test:endings": "node tests/endings.test.mjs",
+    "test:progression": "node tests/progression.test.mjs",
     "simulate": "node tests/ch2-sim.mjs",
     "simulate:ch34": "node tests/ch34-sim.mjs",
     "simulate:ch56": "node tests/ch56-sim.mjs"

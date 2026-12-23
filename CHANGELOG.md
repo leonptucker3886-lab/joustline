@@ -8,7 +8,8 @@
 - **Watercolor and hand-painted art.** New hand-painted watercolor plates `training-yard.jpg` and `practice-pell.jpg`; the arena bake adds loose pigment blooms and dry-brush strokes over the existing paper-tooth grain.
 - The standalone JoustLine page now also carries canonical, Open Graph and Twitter tags, with `og:image:alt` and `twitter:image:alt`. The LeonLink copy keeps its own URL and card image.
 - Saves: new `training`, `trained` and `trainingSeen` fields; earlier saves load unchanged. Service worker bumped to `joustline-v18`; package version 0.10.0.
-- Tests: `npm test` still passes (9 ladder checks + 221 ending checks).
+- Removed the unused story-card screen left over after the cutscene change.
+- Tests: new `tests/progression.test.mjs` (`npm run test:progression`, also part of `npm test`) checks the ten-level upgrades and purse pacing, the Training Yard (The Pell, drills, save clamping) and the five combat styles in data and in `Match`. `npm test` now runs 9 ladder checks, 221 ending checks and 145 progression checks.
 
 ## v0.9.0 (2026-12-22)
 - The game is finished: every ending in the canon is playable. The three ways out of the Final Joust (Win, Lose, Yield) are joined by the five alternate endings and the three joke endings from STORY_BIBLE §8b–8c and PLOT "Endings":
