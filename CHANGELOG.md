@@ -6,6 +6,7 @@
 - **Different combat.** Rivals now fight in five visible styles: Balanced, Shield Wall, Heavy Lance, Quick Blade and Counter. Brutes telegraph a heavy pass every third tilt, fencers shorten the strike window, readers guard a favourite plate after one hit, guards absorb more on the shield, and a perfect hit now **breaks a guard** and resets the read. The first pass names the rival's style.
 - **Painted cutscenes between jousts.** Rival introductions, the prologue, the Chapter One finale and the short aftermath after every normal tilt now play as auto-advancing painted cutscenes instead of click-through text cards. The result card keeps only the numbers and buttons; the story beat is painted.
 - **Watercolor and hand-painted art.** New hand-painted watercolor plates `training-yard.jpg` and `practice-pell.jpg`; the arena bake adds loose pigment blooms and dry-brush strokes over the existing paper-tooth grain.
+- The standalone JoustLine page now also carries canonical, Open Graph and Twitter tags, with `og:image:alt` and `twitter:image:alt`. The LeonLink copy keeps its own URL and card image.
 - Saves: new `training`, `trained` and `trainingSeen` fields; earlier saves load unchanged. Service worker bumped to `joustline-v18`; package version 0.10.0.
 - Tests: `npm test` still passes (9 ladder checks + 221 ending checks).
 
